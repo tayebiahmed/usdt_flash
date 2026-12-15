@@ -1,39 +1,209 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>USDT_FLASH | Nile Testnet</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="مختبر توعوي لتجربة رمز NDT مستقل على شبكة TRON Nile Testnet.">
+<title>Nile Demo Lab | مختبر توكن تجريبي</title>
 <style>
-:root{color-scheme:dark;--bg:#07111f;--panel:#101e31;--line:#263b56;--text:#eef5ff;--muted:#9fb2ca;--accent:#36c6a0;--warn:#ffd27a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#153653 0,transparent 38%),var(--bg);color:var(--text);font:16px system-ui,sans-serif;min-height:100vh;padding:24px}
-main{max-width:760px;margin:auto}.card{background:#101e31eF;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 40px #0003}
-h1{margin:0 0 8px;font-size:30px}.muted{color:var(--muted);line-height:1.7}.warning{border-right:4px solid var(--warn);background:#4b391b55;padding:12px;border-radius:8px;color:#ffe2a8}
-.row{display:flex;gap:10px;flex-wrap:wrap}input,button{font:inherit;border-radius:10px;padding:12px;border:1px solid var(--line);background:#091626;color:var(--text);width:100%}input{margin:7px 0 14px}button{background:#147e6a;border:0;font-weight:700;cursor:pointer;width:auto}button:disabled{opacity:.5;cursor:not-allowed}.field{flex:1 1 230px}code{overflow-wrap:anywhere;color:#8fe6d1}.status{padding:10px;background:#091626;border-radius:10px;overflow-wrap:anywhere;line-height:1.7}.small{font-size:13px;color:var(--muted)}
+:root{color-scheme:dark;--bg:#07111f;--panel:#101e31;--line:#263b56;--text:#eef5ff;--muted:#9fb2ca;--accent:#36c6a0;--warn:#ffd27a;--danger:#ff9b91}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 82% 0,#153653 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,sans-serif;min-height:100vh;padding:18px}
+main{max-width:920px;margin:auto}
+header,.card{background:#101e31ed;border:1px solid var(--line);border-radius:18px;padding:22px;margin:15px 0;box-shadow:0 12px 40px #0003}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.25;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 12px}
+p{margin:8px 0}.muted,.small{color:var(--muted)}.small{font-size:13px}
+.warning{background:#4b391b55;border:1px solid #92743d;border-right:4px solid var(--warn);padding:13px;border-radius:11px;color:#ffe2a8}
+.pill{display:inline-block;border:1px solid #92743d;color:#ffe2a8;border-radius:30px;padding:4px 11px;font-size:12px;font-weight:700;margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;border:0;border-radius:10px;padding:12px 17px;background:#147e6a;color:white;font-weight:750;cursor:pointer}
+button.secondary{background:#30445e}button.danger{background:#803b37}button:disabled{opacity:.5;cursor:not-allowed}
+input{display:block;width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#091626;color:white;font:inherit;margin:6px 0 12px;direction:ltr;text-align:left}
+label{display:block;color:#c7d7e9;margin-top:12px}
+.status{padding:13px;background:#091626;border:1px solid #203650;border-radius:11px;overflow-wrap:anywhere;white-space:pre-wrap;min-height:48px}
+.good{border-color:#28765f;color:#a5f1d2}.bad{border-color:#85443d;color:#ffc0b8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+a{color:#8fe6d1}.nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+code{direction:ltr;unicode-bidi:plaintext;overflow-wrap:anywhere;color:#8fe6d1}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.hidden{display:none}
 </style>
 </head>
 <body><main>
-<header class="card"><h1>USDT_FLASH</h1><div class="muted">مختبر تحويل رمز تجريبي على شبكة TRON Nile Testnet</div>
-<p class="warning">تنبيه واضح: هذا مشروع تجريبي مستقل. الرمز NDT ليس USDT الرسمي، ولا تصدره Tether، ولا يملك أي قيمة مالية. لا تستخدمه لإيهام أي شخص بامتلاك USDT حقيقي.</p>
-<div class="row"><button id="connect">اتصال بمحفظة TronLink</button><span id="network" class="status">لم يتم الاتصال</span></div></header>
-<section class="card"><h2>إعداد العقد</h2><label for="contract">عنوان عقد الرمز التجريبي المنشور على Nile</label><input id="contract" placeholder="ألصق عنوان العقد بعد نشره"><p class="small">لا يوجد عقد منشور تلقائياً. يجب نشر العقد على Nile أولاً ثم إدخال عنوانه هنا.</p>
-<div class="row"><button id="balance">قراءة رصيدي</button><div id="balanceOut" class="status">—</div></div></section>
-<section class="card"><h2>إرسال رمز تجريبي</h2><label for="to">عنوان المستلم على Nile</label><input id="to" placeholder="T...">
-<label for="amount">الكمية (6 منازل عشرية)</label><input id="amount" type="number" min="0.000001" step="0.000001" placeholder="مثال: 1">
-<button id="send">إرسال بعد موافقة المحفظة</button><p id="result" class="status">لم يتم إرسال أي معاملة.</p></section>
-<footer class="small">الشبكة المطلوبة: TRON Nile Testnet فقط. لا تدخل عبارة الاسترداد أو المفتاح الخاص في هذا الموقع. كل معاملة تتطلب موافقة صريحة داخل المحفظة.</footer>
+<header>
+<span class="pill">TESTNET ONLY · NO VALUE</span>
+<h1>مختبر Nile Demo Token</h1>
+<p class="muted">تجربة تعليمية لقراءة رصيد وتحويل رمز مستقل على شبكة TRON Nile التجريبية.</p>
+<div class="warning"><b>تنبيه أساسي:</b> الرمز NDT ليس USDT، ولا تصدره Tether، وليس له أي قيمة مالية. لا تستخدمه لإثبات امتلاك أموال حقيقية أو لإيهام أي شخص. لا تستخدم TRON Mainnet ولا ترسل أموالاً حقيقية.</div>
+<div class="row" style="margin-top:14px">
+<button id="connect">اتصال بالمحفظة</button>
+<button id="disconnect" class="secondary" disabled>قطع الاتصال</button>
+</div>
+<div id="connection" class="status" style="margin-top:12px" aria-live="polite">لم يتم الاتصال بعد. افتح الصفحة من متصفح يدعم TronLink واختر Nile Testnet.</div>
+<nav class="nav"><a href="./security-lab.html">مختبر كشف الرموز المنتحلة</a><a href="https://nile.tronscan.org/" target="_blank" rel="noopener noreferrer">Nile Explorer</a><a href="https://github.com/tayebiahmed/usdt_flash" target="_blank" rel="noopener noreferrer">مصدر المشروع</a></nav>
+</header>
+
+<section class="card">
+<h2>1. إعداد عقد NDT التجريبي</h2>
+<p class="muted">انشر العقد الموجود في مجلد <code>contracts</code> على TRON Nile Testnet، ثم ضع عنوان العقد هنا. العقد يمنح الناشر مليون NDT تجريبي عند النشر.</p>
+<label for="contract">عنوان عقد NDT على Nile</label>
+<input id="contract" placeholder="T..." autocomplete="off" spellcheck="false">
+<div class="row"><button id="saveContract">حفظ وفحص العقد</button><button id="clearContract" class="secondary">مسح العنوان</button></div>
+<div id="contractStatus" class="status" style="margin-top:12px" aria-live="polite">لم يتم فحص أي عقد.</div>
+<p class="small">لا تقبل أي عقد لمجرد أن اسمه أو رمزه يبدو مألوفاً. تحقق من عنوانه على مستكشف Nile ومن مصدر الشيفرة.</p>
+</section>
+
+<section class="card">
+<h2>2. قراءة الرصيد</h2>
+<p class="muted">بعد الاتصال والتحقق من عقد NDT، يمكنك قراءة رصيد الحساب المتصل دون توقيع معاملة.</p>
+<button id="readBalance">قراءة رصيدي</button>
+<div id="balance" class="status" style="margin-top:12px" aria-live="polite">—</div>
+</section>
+
+<section class="card">
+<h2>3. تحويل تجريبي لـNDT</h2>
+<p class="muted">التحويل يتم على شبكة Nile التجريبية فقط. راجع تفاصيل العملية داخل المحفظة بنفسك قبل الموافقة. لا توجد قيمة مالية لهذا الرمز.</p>
+<div class="grid">
+<div><label for="recipient">عنوان المستلم على Nile</label><input id="recipient" placeholder="T..." autocomplete="off" spellcheck="false"></div>
+<div><label for="amount">الكمية (NDT)</label><input id="amount" type="number" min="0.000001" step="0.000001" placeholder="مثال: 10"></div>
+</div>
+<button id="send">طلب تحويل تجريبي</button>
+<div id="txResult" class="status" style="margin-top:12px" aria-live="polite">لم يتم إرسال أي معاملة.</div>
+</section>
+
+<section class="card">
+<h2>طريقة نشر العقد</h2>
+<ol class="muted">
+<li>افتح ملف <code>contracts/NileDemoToken.sol</code> من المستودع.</li>
+<li>افتح TronIDE، واختر شبكة Nile Testnet ومترجم Solidity المتوافق مع <code>0.8.20</code>.</li>
+<li>Compile ثم Deploy للعقد دون معاملات constructor.</li>
+<li>وافق على النشر داخل محفظة الاختبار فقط، ثم انسخ عنوان العقد المنشور.</li>
+<li>ارجع إلى هذه الصفحة والصق العنوان واضغط «حفظ وفحص العقد».</li>
+</ol>
+<p class="warning">قد تحتاج إلى TRX تجريبي لتغطية موارد شبكة الاختبار. لا تستخدم TRX حقيقياً لهذا المختبر.</p>
+</section>
+
+<footer>مشروع مستقل للتوعية الأمنية — Nile Testnet فقط — NDT ليس USDT — لا تدخل عبارة الاسترداد أو المفتاح الخاص في أي موقع.</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-let tron=null, account=null;
-const abi=[
-{constant:true,inputs:[{name:"",type:"address"}],name:"balanceOf",outputs:[{name:"",type:"uint256"}],type:"function"},
-{constant:false,inputs:[{name:"to",type:"address"},{name:"value",type:"uint256"}],name:"transfer",outputs:[{name:"",type:"bool"}],type:"function"}
+const $ = id => document.getElementById(id);
+const ABI = [
+ {constant:true,inputs:[],name:"name",outputs:[{name:"",type:"string"}],type:"function"},
+ {constant:true,inputs:[],name:"symbol",outputs:[{name:"",type:"string"}],type:"function"},
+ {constant:true,inputs:[],name:"decimals",outputs:[{name:"",type:"uint8"}],type:"function"},
+ {constant:true,inputs:[{name:"",type:"address"}],name:"balanceOf",outputs:[{name:"",type:"uint256"}],type:"function"},
+ {constant:false,inputs:[{name:"to",type:"address"},{name:"value",type:"uint256"}],name:"transfer",outputs:[{name:"",type:"bool"}],type:"function"}
 ];
-function say(id,msg){$(id).textContent=msg}
-function getTron(){if(!window.tronWeb||!window.tronWeb.ready)throw Error("افتح الموقع من متصفح TronLink وافتح المحفظة أولاً.");return window.tronWeb}
-function requireNile(t){const host=String(t.fullNode?.host||"").toLowerCase();if(!host.includes("nile"))throw Error("تم إيقاف العملية: اختر TRON Nile Testnet في TronLink. لن نستخدم Mainnet.");}
-function getContract(){const a=$("contract").value.trim();if(!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a))throw Error("أدخل عنوان عقد TRC20 صحيحاً منشوراً على Nile.");return a}
-$("connect").onclick=async()=>{try{tron=getTron();requireNile(tron);account=tron.defaultAddress.base58;if(!account)throw Error("لم يتم اختيار حساب في المحفظة.");say("network","متصل: "+account+" — Nile Testnet");}catch(e){say("network",e.message)}};
-$("balance").onclick=async()=>{try{tron=getTron();requireNile(tron);account=tron.defaultAddress.base58;if(!account)throw Error("اتصل بالمحفظة أولاً.");const c=await tron.contract(abi,getContract());const v=await c.balanceOf(account).call();say("balanceOut",(Number(v)/1e6).toFixed(6)+" NDT (تجريبي)");}catch(e){say("balanceOut",e.message)}};
-$("send").onclick=async()=>{try{tron=getTron();requireNile(tron);account=tron.defaultAddress.base58;if(!account)throw Error("اتصل بالمحفظة أولاً.");const to=$("to").value.trim();if(!tron.isAddress(to))throw Error("عنوان المستلم غير صحيح.");const amount=Number($("amount").value);if(!Number.isFinite(amount)||amount<=0||amount>1e9)throw Error("أدخل كمية موجبة وصحيحة.");const units=String(Math.round(amount*1e6));say("result","يرجى مراجعة تفاصيل المعاملة والموافقة عليها داخل TronLink…");const c=await tron.contract(abi,getContract());const tx=await c.transfer(to,units).send({feeLimit:100000000});const id=typeof tx==="string"?tx:(tx.txid||tx.transaction?.txID||"");say("result", "تم إرسال طلب المعاملة. TxID: "+(id||JSON.stringify(tx))+(id?" — NileScan: https://nile.tronscan.org/#/transaction/"+id:""));}catch(e){say("result","لم تكتمل المعاملة: "+(e.message||String(e)))}};
-</script></body></html>
+let tron = null;
+let account = null;
+let verifiedContract = null;
+let decimals = 6;
+
+function show(id, message, kind="") { $(id).textContent = message; $(id).className = "status " + kind; }
+function getTron() {
+ if (!window.tronWeb || !window.tronWeb.ready) throw new Error("لم يتم العثور على TronLink جاهز. افتح الصفحة من متصفح TronLink.");
+ return window.tronWeb;
+}
+function requireNile(t) {
+ const host = String(t.fullNode && t.fullNode.host || "").toLowerCase();
+ if (!host.includes("nile")) throw new Error("تم إيقاف العملية: اختر TRON Nile Testnet في المحفظة. لا يمكن استخدام Mainnet هنا.");
+ return host;
+}
+function getAccount(t) {
+ const a = t.defaultAddress && t.defaultAddress.base58;
+ if (!a || !t.isAddress(a)) throw new Error("اختر حساباً في المحفظة ثم أعد الاتصال.");
+ return a;
+}
+function contractAddress() {
+ const a = $("contract").value.trim();
+ if (!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a)) throw new Error("أدخل عنوان عقد TRON صحيحاً.");
+ const t = getTron(); requireNile(t);
+ if (!t.isAddress(a)) throw new Error("صيغة عنوان العقد غير صحيحة.");
+ return a;
+}
+async function verifyContract() {
+ const t = getTron(); requireNile(t);
+ const a = contractAddress();
+ const c = await t.contract(ABI, a);
+ const [name, symbol, dec] = await Promise.all([c.name().call(), c.symbol().call(), c.decimals().call()]);
+ if (String(symbol) !== "NDT" || String(name) !== "Nile Demo Token") {
+   verifiedContract = null;
+   throw new Error("رفض العقد: الاسم والرمز لا يطابقان عقد المختبر المتوقع (Nile Demo Token / NDT).");
+ }
+ const d = Number(dec);
+ if (!Number.isInteger(d) || d < 0 || d > 6) throw new Error("عدد المنازل العشرية غير متوقع؛ تم رفض العقد.");
+ decimals = d;
+ verifiedContract = a;
+ localStorage.setItem("nileDemoContract", a);
+ show("contractStatus", "تم التحقق من بيانات العقد على Nile.\nName: "+name+"\nSymbol: "+symbol+"\nDecimals: "+d+"\nالعنوان: "+a+"\nتنبيه: تطابق البيانات لا يغني عن مراجعة مصدر العقد.", "good");
+ return c;
+}
+function parseUnits(value, d) {
+ const s = String(value).trim();
+ if (!/^\d+(\.\d+)?$/.test(s)) throw new Error("أدخل كمية رقمية موجبة.");
+ const [whole, fraction=""] = s.split(".");
+ if (fraction.length > d) throw new Error("عدد المنازل العشرية أكبر من المسموح ("+d+").");
+ const units = BigInt(whole) * (10n ** BigInt(d)) + BigInt((fraction + "0".repeat(d)).slice(0,d) || "0");
+ if (units <= 0n) throw new Error("الكمية يجب أن تكون أكبر من صفر.");
+ return units.toString();
+}
+$("connect").onclick = async () => {
+ try {
+   const t = getTron(); requireNile(t);
+   account = getAccount(t); tron = t;
+   show("connection", "متصل بحساب الاختبار:\n"+account+"\nالشبكة: TRON Nile Testnet", "good");
+   $("connect").disabled = true; $("disconnect").disabled = false;
+ } catch(e) { show("connection", e.message, "bad"); }
+};
+$("disconnect").onclick = () => {
+ account = null; tron = null; verifiedContract = null;
+ show("connection", "تم فصل حالة الاتصال من الصفحة. إذا أردت إنهاء جلسة المحفظة، افعل ذلك من إعدادات المحفظة نفسها.");
+ $("connect").disabled = false; $("disconnect").disabled = true;
+ show("balance", "—");
+};
+$("saveContract").onclick = async () => {
+ try { await verifyContract(); }
+ catch(e) { verifiedContract = null; show("contractStatus", e.message, "bad"); }
+};
+$("clearContract").onclick = () => {
+ $("contract").value = ""; localStorage.removeItem("nileDemoContract"); verifiedContract = null;
+ show("contractStatus", "تم مسح عنوان العقد المحفوظ.");
+};
+$("readBalance").onclick = async () => {
+ try {
+   const t = getTron(); requireNile(t); account = getAccount(t);
+   const c = await verifyContract();
+   const raw = await c.balanceOf(account).call();
+   const n = BigInt(String(raw));
+   const base = 10n ** BigInt(decimals);
+   const whole = n / base;
+   const frac = (n % base).toString().padStart(decimals,"0").replace(/0+$/,"");
+   show("balance", "الحساب: "+account+"\nالرصيد: "+whole.toString()+(frac ? "."+frac : "")+" NDT\nشبكة: Nile Testnet — لا قيمة مالية", "good");
+ } catch(e) { show("balance", e.message, "bad"); }
+};
+$("send").onclick = async () => {
+ try {
+   const t = getTron(); requireNile(t); account = getAccount(t);
+   const c = await verifyContract();
+   const to = $("recipient").value.trim();
+   if (!t.isAddress(to)) throw new Error("عنوان المستلم غير صالح على TRON.");
+   const units = parseUnits($("amount").value, decimals);
+   show("txResult", "افتح نافذة المحفظة وراجع الشبكة والعقد والكمية والمستلم. لن يتم الإرسال دون موافقتك داخل المحفظة.");
+   const result = await c.transfer(to, units).send({feeLimit: 100000000});
+   const txid = typeof result === "string" ? result : (result && (result.txid || result.transaction && result.transaction.txID)) || "";
+   if (!txid) { show("txResult", "أعادت المحفظة نتيجة غير متوقعة: "+JSON.stringify(result)); return; }
+   show("txResult", "تم بث معاملة NDT على Nile Testnet.\nTxID: "+txid+"\nمستكشف المعاملة: https://nile.tronscan.org/#/transaction/"+txid+"\nهذا ليس USDT ولا يحمل قيمة مالية.", "good");
+ } catch(e) { show("txResult", "لم تكتمل المعاملة: "+(e && e.message || String(e)), "bad"); }
+};
+const saved = localStorage.getItem("nileDemoContract");
+if (saved) $("contract").value = saved;
+if (window.tronWeb) {
+ window.addEventListener("load", () => {
+   try { if (window.tronWeb.ready) { requireNile(window.tronWeb); account = getAccount(window.tronWeb); tron = window.tronWeb; show("connection","تم اكتشاف محفظة على Nile:\n"+account,"good"); $("connect").disabled=true; $("disconnect").disabled=false; } }
+   catch(e) { show("connection", e.message, "bad"); }
+ });
+}
+</script>
+</body></html>
