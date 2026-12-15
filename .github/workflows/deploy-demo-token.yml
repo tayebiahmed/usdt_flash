@@ -1,0 +1,45 @@
+name: Deploy Demo Token to Sepolia
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sepolia-lab
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: sepolia-education-lab
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --include=optional --no-audit --no-fund
+      - name: Compile and test
+        run: |
+          npm run compile
+          npm test
+      - name: Deploy to Ethereum Sepolia
+        env:
+          PRIVATE_KEY: ${{ secrets.SEPOLIA_PRIVATE_KEY }}
+          SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
+        run: |
+          test -n "$PRIVATE_KEY" || (echo "Missing repository Actions secret: SEPOLIA_PRIVATE_KEY" && exit 1)
+          npm run deploy:sepolia
+      - name: Publish deployment record to the branch
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sepolia-lab/deployments/sepolia.json
+          git commit -m "Record Demo USDT Sepolia deployment" || echo "No deployment record changes"
+          git push origin HEAD:sepolia-education-lab
