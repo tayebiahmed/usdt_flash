@@ -3,14 +3,16 @@ pragma solidity ^0.8.20;
 
 /**
  * @title NileDemoToken
- * @notice Independent educational token for TRON Nile Testnet only.
- * @dev Not affiliated with Tether. Not official USDT and has no monetary value.
+ * @notice Educational TRC20-compatible demo token for TRON Nile Testnet only.
+ * @dev NOT USDT. NOT issued by Tether. No monetary value. TESTNET ONLY.
  */
 contract NileDemoToken {
-    string public constant name = "USDT FLASH TEST (NILE)";
+    string public constant name = "Nile Demo Token";
     string public constant symbol = "NDT";
     uint8 public constant decimals = 6;
-    uint256 public totalSupply;
+
+    uint256 public constant INITIAL_SUPPLY = 1_000_000 * 10 ** 6;
+    uint256 public totalSupply = INITIAL_SUPPLY;
 
     mapping(address => uint256) public balanceOf;
     mapping(address => mapping(address => uint256)) public allowance;
@@ -18,10 +20,9 @@ contract NileDemoToken {
     event Transfer(address indexed from, address indexed to, uint256 value);
     event Approval(address indexed owner, address indexed spender, uint256 value);
 
-    constructor(uint256 initialSupply) {
-        totalSupply = initialSupply;
-        balanceOf[msg.sender] = initialSupply;
-        emit Transfer(address(0), msg.sender, initialSupply);
+    constructor() {
+        balanceOf[msg.sender] = INITIAL_SUPPLY;
+        emit Transfer(address(0), msg.sender, INITIAL_SUPPLY);
     }
 
     function transfer(address to, uint256 value) external returns (bool) {
@@ -36,6 +37,7 @@ contract NileDemoToken {
     }
 
     function approve(address spender, uint256 value) external returns (bool) {
+        require(spender != address(0), "zero spender");
         allowance[msg.sender][spender] = value;
         emit Approval(msg.sender, spender, value);
         return true;
