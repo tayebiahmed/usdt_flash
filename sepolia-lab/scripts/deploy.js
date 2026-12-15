@@ -1,18 +1,12 @@
 const hre = require("hardhat");
+const fs = require("fs");
+const path = require("path");
 
 async function main() {
   const chain = await hre.ethers.provider.getNetwork();
-  const chainId = chain.chainId;
-
-  console.log("Network chainId:", chainId.toString());
-
-  if (hre.network.name !== "sepolia" || chainId !== 11155111n) {
-    throw new Error(
-      `REFUSED: Sepolia only (11155111). Current network=${hre.network.name}, chainId=${chainId}`
-    );
+  if (hre.network.name !== "sepolia" || chain.chainId !== 11155111n) {
+    throw new Error(`REFUSED: Sepolia only. network=${hre.network.name}, chainId=${chain.chainId}`);
   }
-
-  console.log("Confirmed: Sepolia testnet");
 
   const [deployer] = await hre.ethers.getSigners();
   const factory = await hre.ethers.getContractFactory("EducationalUSDT");
@@ -20,16 +14,23 @@ async function main() {
   await token.waitForDeployment();
 
   const address = await token.getAddress();
-  console.log("----------------------------------------");
-  console.log("Contract:", address);
-  console.log("Deployer:", await deployer.getAddress());
-  console.log("ChainId:", chainId.toString());
-  console.log("Name:", await token.name());
-  console.log("Symbol:", await token.symbol());
-  console.log("Supply:", hre.ethers.formatUnits(await token.totalSupply(), 18));
-  console.log("----------------------------------------");
-  console.log(`Explorer: https://sepolia.etherscan.io/address/${address}`);
-  console.log("TESTNET ONLY — NO VALUE — NOT OFFICIAL TETHER.");
+  const deployment = {
+    network: "Ethereum Sepolia",
+    chainId: 11155111,
+    name: await token.name(),
+    symbol: await token.symbol(),
+    decimals: Number(await token.decimals()),
+    totalSupply: hre.ethers.formatUnits(await token.totalSupply(), 18),
+    contractAddress: address,
+    deployer: await deployer.getAddress(),
+    explorerUrl: `https://sepolia.etherscan.io/address/${address}`,
+    disclaimer: "TESTNET ONLY. NO VALUE. NOT OFFICIAL USDT. NOT ISSUED BY TETHER."
+  };
+
+  const output = path.join(__dirname, "..", "deployments", "sepolia.json");
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  fs.writeFileSync(output, JSON.stringify(deployment, null, 2) + "\n");
+  console.log(JSON.stringify(deployment, null, 2));
 }
 
 main().catch((error) => {
