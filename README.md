@@ -16,3 +16,7 @@ Use Nile Testnet only. Never enter a seed phrase or private key into this site. 
 4. Serve the `site/` directory as a static website. For GitHub Pages, configure Pages to deploy from the `main` branch and `/site` folder (if available), or move the site's `index.html` to the repository root.
 
 A transaction ID is evidence of a testnet transaction only. Wallet display support for Nile tokens varies.
+
+
+## Security training lab
+Open [`security-lab.html`](./security-lab.html) for a read-only Sepolia token-authenticity lesson. It does not deploy tokens, add assets, sign messages, or send transactions.
