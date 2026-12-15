@@ -1,6 +1,7 @@
 name: Sepolia Lab CI
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - sepolia-education-lab
