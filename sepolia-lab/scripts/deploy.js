@@ -1,29 +1,35 @@
-const { ethers, network } = require("hardhat");
+const hre = require("hardhat");
 
 async function main() {
-  const chain = await ethers.provider.getNetwork();
-  const chainId = Number(chain.chainId);
+  const chain = await hre.ethers.provider.getNetwork();
+  const chainId = chain.chainId;
 
-  if (network.name !== "sepolia" || chainId !== 11155111) {
+  console.log("Network chainId:", chainId.toString());
+
+  if (hre.network.name !== "sepolia" || chainId !== 11155111n) {
     throw new Error(
-      `Deployment blocked: Sepolia only. network=${network.name}, chainId=${chainId}`
+      `REFUSED: Sepolia only (11155111). Current network=${hre.network.name}, chainId=${chainId}`
     );
   }
 
-  const [deployer] = await ethers.getSigners();
-  console.log("Deployer:", deployer.address);
+  console.log("Confirmed: Sepolia testnet");
 
-  const Factory = await ethers.getContractFactory("EducationalUSDT");
-  const token = await Factory.deploy();
+  const [deployer] = await hre.ethers.getSigners();
+  const factory = await hre.ethers.getContractFactory("EducationalUSDT");
+  const token = await factory.deploy();
   await token.waitForDeployment();
 
   const address = await token.getAddress();
+  console.log("----------------------------------------");
   console.log("Contract:", address);
+  console.log("Deployer:", await deployer.getAddress());
+  console.log("ChainId:", chainId.toString());
   console.log("Name:", await token.name());
   console.log("Symbol:", await token.symbol());
-  console.log("Supply:", (await token.totalSupply()).toString());
-  console.log(`Sepolia explorer: https://sepolia.etherscan.io/address/${address}`);
-  console.log("TEST TOKEN ONLY — NOT OFFICIAL TETHER USDT.");
+  console.log("Supply:", hre.ethers.formatUnits(await token.totalSupply(), 18));
+  console.log("----------------------------------------");
+  console.log(`Explorer: https://sepolia.etherscan.io/address/${address}`);
+  console.log("TESTNET ONLY — NO VALUE — NOT OFFICIAL TETHER.");
 }
 
 main().catch((error) => {
