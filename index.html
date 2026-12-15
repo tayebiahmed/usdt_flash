@@ -2,38 +2,115 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>USDT_FLASH | Nile Testnet</title>
+<meta name="theme-color" content="#07111f">
+<title>USDT_FLASH | WalletConnect Test</title>
 <style>
 :root{color-scheme:dark;--bg:#07111f;--panel:#101e31;--line:#263b56;--text:#eef5ff;--muted:#9fb2ca;--accent:#36c6a0;--warn:#ffd27a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#153653 0,transparent 38%),var(--bg);color:var(--text);font:16px system-ui,sans-serif;min-height:100vh;padding:24px}
-main{max-width:760px;margin:auto}.card{background:#101e31eF;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 40px #0003}
+main{max-width:760px;margin:auto}.card{background:#101e31ef;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 40px #0003}
 h1{margin:0 0 8px;font-size:30px}.muted{color:var(--muted);line-height:1.7}.warning{border-right:4px solid var(--warn);background:#4b391b55;padding:12px;border-radius:8px;color:#ffe2a8}
-.row{display:flex;gap:10px;flex-wrap:wrap}input,button{font:inherit;border-radius:10px;padding:12px;border:1px solid var(--line);background:#091626;color:var(--text);width:100%}input{margin:7px 0 14px}button{background:#147e6a;border:0;font-weight:700;cursor:pointer;width:auto}button:disabled{opacity:.5;cursor:not-allowed}.field{flex:1 1 230px}code{overflow-wrap:anywhere;color:#8fe6d1}.status{padding:10px;background:#091626;border-radius:10px;overflow-wrap:anywhere;line-height:1.7}.small{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{font:inherit;border-radius:10px;padding:12px 18px;border:0;background:#147e6a;color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#30445e}.status{padding:12px;background:#091626;border-radius:10px;overflow-wrap:anywhere;line-height:1.8;flex:1;min-width:220px}code{overflow-wrap:anywhere;color:#8fe6d1}.small{font-size:13px;color:var(--muted)}a{color:#8fe6d1}
 </style>
 </head>
 <body><main>
-<header class="card"><h1>USDT_FLASH</h1><div class="muted">مختبر تحويل رمز تجريبي على شبكة TRON Nile Testnet</div>
-<p class="warning">تنبيه واضح: هذا مشروع تجريبي مستقل. الرمز NDT ليس USDT الرسمي، ولا تصدره Tether، ولا يملك أي قيمة مالية. لا تستخدمه لإيهام أي شخص بامتلاك USDT حقيقي.</p>
-<div class="row"><button id="connect">اتصال بمحفظة TronLink</button><span id="network" class="status">لم يتم الاتصال</span></div></header>
-<section class="card"><h2>إعداد العقد</h2><label for="contract">عنوان عقد الرمز التجريبي المنشور على Nile</label><input id="contract" placeholder="ألصق عنوان العقد بعد نشره"><p class="small">لا يوجد عقد منشور تلقائياً. يجب نشر العقد على Nile أولاً ثم إدخال عنوانه هنا.</p>
-<div class="row"><button id="balance">قراءة رصيدي</button><div id="balanceOut" class="status">—</div></div></section>
-<section class="card"><h2>إرسال رمز تجريبي</h2><label for="to">عنوان الاستقبال (Trust Wallet)</label><input id="to" value="TVpLvUg7xnf9jPRzmBBVhN72uv2F7o7eoH" placeholder="T..."><p class="small">تم وضع عنوان الاستقبال الذي زودتنا به. هذا العنوان لا يعني أن Trust Wallet تدعم شبكة Nile؛ تحقق من دعم الشبكة داخل المحفظة قبل الاختبار.</p>
-<label for="amount">الكمية (6 منازل عشرية)</label><input id="amount" type="number" min="0.000001" step="0.000001" placeholder="مثال: 1">
-<button id="send">إرسال بعد موافقة المحفظة</button><p id="result" class="status">لم يتم إرسال أي معاملة.</p></section>
-<footer class="small">الشبكة المطلوبة: TRON Nile Testnet فقط. لا تدخل عبارة الاسترداد أو المفتاح الخاص في هذا الموقع. كل معاملة تتطلب موافقة صريحة داخل المحفظة.</footer>
+<header class="card">
+<h1>USDT_FLASH</h1>
+<div class="muted">واجهة تجريبية للاتصال بمحفظة TRON عبر WalletConnect</div>
+<p class="warning">تنبيه: هذه الصفحة لا تنشئ USDT ولا تعرض رصيد USDT وهمياً. شبكة Nile شبكة اختبار منفصلة عن TRON Mainnet، ولا تمثل أرصدتها أموالاً حقيقية أو USDT صادرًا عن Tether.</p>
+<div class="row">
+<button id="connect">اتصال بـ Trust Wallet</button>
+<button id="disconnect" class="secondary" disabled>قطع الاتصال</button>
+</div>
+<div id="network" class="status" style="margin-top:12px">غير متصل — الشبكة المطلوبة: Nile Testnet فقط</div>
+</header>
+<section class="card">
+<h2>حالة المحفظة</h2>
+<div id="account" class="status">لم يتم ربط أي محفظة.</div>
+<p class="small">الاتصال يطلب موافقتك داخل المحفظة. لا تدخل عبارة الاسترداد أو المفتاح الخاص في الموقع، ولا توافق على أي طلب غير مفهوم.</p>
+</section>
+<section class="card">
+<h2>حول الاختبار</h2>
+<p class="muted">يستخدم هذا التطبيق WalletConnect لطلب اتصال بمحفظة متوافقة مع TRON Nile. قد لا تعرض بعض إصدارات Trust Wallet شبكة Nile أو تدعمها؛ إذا رفضت المحفظة الشبكة فلن يتم الاتصال.</p>
+<p class="small">لا توجد هنا وظيفة إرسال أو توقيع معاملات. لا تستخدم هذا المختبر لإثبات امتلاك USDT أو لإقناع أي شخص بوجود رصيد حقيقي.</p>
+<a href="https://nile.tronscan.org/" target="_blank" rel="noopener noreferrer">مستكشف شبكة Nile التجريبية</a>
+</section>
+<footer class="small">الشبكة المسموح بها في هذا التطبيق: TRON Nile Testnet فقط. معرّف WalletConnect عام خاص بواجهة التطبيق، وليس مفتاح محفظة.</footer>
 </main>
-<script>
-const $=id=>document.getElementById(id);
-let tron=null, account=null;
-const abi=[
-{constant:true,inputs:[{name:"",type:"address"}],name:"balanceOf",outputs:[{name:"",type:"uint256"}],type:"function"},
-{constant:false,inputs:[{name:"to",type:"address"},{name:"value",type:"uint256"}],name:"transfer",outputs:[{name:"",type:"bool"}],type:"function"}
-];
-function say(id,msg){$(id).textContent=msg}
-function getTron(){if(!window.tronWeb||!window.tronWeb.ready)throw Error("افتح الموقع من متصفح TronLink وافتح المحفظة أولاً.");return window.tronWeb}
-function requireNile(t){const host=String(t.fullNode?.host||"").toLowerCase();if(!host.includes("nile"))throw Error("تم إيقاف العملية: اختر TRON Nile Testnet في TronLink. لن نستخدم Mainnet.");}
-function getContract(){const a=$("contract").value.trim();if(!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a))throw Error("أدخل عنوان عقد TRC20 صحيحاً منشوراً على Nile.");return a}
-$("connect").onclick=async()=>{try{tron=getTron();requireNile(tron);account=tron.defaultAddress.base58;if(!account)throw Error("لم يتم اختيار حساب في المحفظة.");say("network","متصل: "+account+" — Nile Testnet");}catch(e){say("network",e.message)}};
-$("balance").onclick=async()=>{try{tron=getTron();requireNile(tron);account=tron.defaultAddress.base58;if(!account)throw Error("اتصل بالمحفظة أولاً.");const c=await tron.contract(abi,getContract());const v=await c.balanceOf(account).call();say("balanceOut",(Number(v)/1e6).toFixed(6)+" NDT (تجريبي)");}catch(e){say("balanceOut",e.message)}};
-$("send").onclick=async()=>{try{tron=getTron();requireNile(tron);account=tron.defaultAddress.base58;if(!account)throw Error("اتصل بالمحفظة أولاً.");const to=$("to").value.trim();if(!tron.isAddress(to))throw Error("عنوان المستلم غير صحيح.");const amount=Number($("amount").value);if(!Number.isFinite(amount)||amount<=0||amount>1e9)throw Error("أدخل كمية موجبة وصحيحة.");const units=String(Math.round(amount*1e6));say("result","يرجى مراجعة تفاصيل المعاملة والموافقة عليها داخل TronLink…");const c=await tron.contract(abi,getContract());const tx=await c.transfer(to,units).send({feeLimit:100000000});const id=typeof tx==="string"?tx:(tx.txid||tx.transaction?.txID||"");say("result", "تم إرسال طلب المعاملة. TxID: "+(id||JSON.stringify(tx))+(id?" — NileScan: https://nile.tronscan.org/#/transaction/"+id:""));}catch(e){say("result","لم تكتمل المعاملة: "+(e.message||String(e)))}};
-</script></body></html>
+<script type="module">
+import { WalletConnectWallet } from "https://esm.sh/@tronweb3/walletconnect-tron?bundle";
+
+const PROJECT_ID = "845bd1f997cbaf76f16059b2579939d2";
+const $ = id => document.getElementById(id);
+let wallet = null;
+let connectedAddress = "";
+
+function show(id, value) { $(id).textContent = value; }
+function setConnected(address) {
+  connectedAddress = address || "";
+  if (connectedAddress) {
+    show("network", "متصل عبر WalletConnect — TRON Nile Testnet");
+    show("account", connectedAddress);
+    $("connect").disabled = true;
+    $("disconnect").disabled = false;
+  } else {
+    show("network", "غير متصل — الشبكة المطلوبة: Nile Testnet فقط");
+    show("account", "لم يتم ربط أي محفظة.");
+    $("connect").disabled = false;
+    $("disconnect").disabled = true;
+  }
+}
+
+function getWallet() {
+  if (!wallet) {
+    wallet = new WalletConnectWallet({
+      network: "tron:0xcd8690dc",
+      options: {
+        relayUrl: "wss://relay.walletconnect.com",
+        projectId: PROJECT_ID,
+        metadata: {
+          name: "USDT_FLASH Test Lab",
+          description: "Read-only wallet connection test on TRON Nile Testnet",
+          url: "https://tayebiahmed.github.io/usdt_flash/",
+          icons: []
+        }
+      },
+      themeMode: "dark"
+    });
+    wallet.on("accountsChanged", accounts => setConnected(accounts?.[0] || ""));
+    wallet.on("disconnect", () => setConnected(""));
+  }
+  return wallet;
+}
+
+$("connect").addEventListener("click", async () => {
+  $("connect").disabled = true;
+  show("network", "جارٍ فتح نافذة WalletConnect… اختر Trust Wallet وتحقق من الشبكة.");
+  try {
+    const activeWallet = getWallet();
+    const result = await activeWallet.connect();
+    if (!result?.address) throw new Error("لم تُرجع المحفظة عنواناً. تحقق من قبول الاتصال وشبكة Nile.");
+    setConnected(result.address);
+  } catch (error) {
+    setConnected("");
+    show("network", "تعذر الاتصال: " + (error?.message || String(error)) + " — قد لا تدعم المحفظة Nile Testnet.");
+  }
+});
+
+$("disconnect").addEventListener("click", async () => {
+  try {
+    if (wallet) await wallet.disconnect();
+  } catch (error) {
+    show("network", "تعذر قطع الاتصال بالكامل: " + (error?.message || String(error)));
+  } finally {
+    setConnected("");
+  }
+});
+
+try {
+  const existing = await getWallet().checkConnectStatus();
+  if (existing?.address) setConnected(existing.address);
+} catch (_) {
+  // No prior WalletConnect session; remain disconnected.
+}
+</script>
+</body></html>
