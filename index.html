@@ -3,38 +3,62 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<title>USDT_FLASH | WalletConnect Test</title>
+<title>TRON Demo Lab | تجربة محفظة</title>
 <style>
 :root{color-scheme:dark;--bg:#07111f;--panel:#101e31;--line:#263b56;--text:#eef5ff;--muted:#9fb2ca;--accent:#36c6a0;--warn:#ffd27a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#153653 0,transparent 38%),var(--bg);color:var(--text);font:16px system-ui,sans-serif;min-height:100vh;padding:24px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#153653 0,transparent 38%),var(--bg);color:var(--text);font:16px system-ui,sans-serif;min-height:100vh;padding:20px}
 main{max-width:760px;margin:auto}.card{background:#101e31ef;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 40px #0003}
-h1{margin:0 0 8px;font-size:30px}.muted{color:var(--muted);line-height:1.7}.warning{border-right:4px solid var(--warn);background:#4b391b55;padding:12px;border-radius:8px;color:#ffe2a8}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{font:inherit;border-radius:10px;padding:12px 18px;border:0;background:#147e6a;color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#30445e}.status{padding:12px;background:#091626;border-radius:10px;overflow-wrap:anywhere;line-height:1.8;flex:1;min-width:220px}code{overflow-wrap:anywhere;color:#8fe6d1}.small{font-size:13px;color:var(--muted)}a{color:#8fe6d1}
+h1{margin:0 0 8px;font-size:29px}h2{margin-top:0}.muted{color:var(--muted);line-height:1.8}.warning{border-right:4px solid var(--warn);background:#4b391b55;padding:12px;border-radius:8px;color:#ffe2a8;line-height:1.8}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button{font:inherit;border-radius:10px;padding:12px 18px;border:0;background:#147e6a;color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#30445e}.status{padding:12px;background:#091626;border-radius:10px;overflow-wrap:anywhere;line-height:1.8;min-width:0}
+label{display:block;margin:12px 0 6px;color:#c7d7e9}input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#091626;color:white;font:inherit}input:focus{outline:2px solid #36c6a0}.small{font-size:13px;color:var(--muted);line-height:1.7}a{color:#8fe6d1}.tag{display:inline-block;padding:5px 9px;border:1px solid #92743d;border-radius:20px;color:#ffe2a8;font-size:12px;margin-bottom:10px}
+#receipt{display:none;border:1px dashed #36c6a0;padding:14px;border-radius:12px;margin-top:14px;line-height:1.9}code{overflow-wrap:anywhere;color:#8fe6d1}
 </style>
 </head>
 <body><main>
 <header class="card">
-<h1>USDT_FLASH</h1>
-<div class="muted">واجهة تجريبية للاتصال بمحفظة TRON عبر WalletConnect</div>
-<p class="warning">تنبيه: هذه الصفحة لا تنشئ USDT ولا تعرض رصيد USDT وهمياً. شبكة Nile شبكة اختبار منفصلة عن TRON Mainnet، ولا تمثل أرصدتها أموالاً حقيقية أو USDT صادرًا عن Tether.</p>
+<span class="tag">محاكاة تعليمية — لا توجد أموال</span>
+<h1>TRON Demo Lab</h1>
+<p class="muted">مختبر بسيط لربط Trust Wallet وتجربة واجهة إرسال رموز تجريبية بشكل محلي.</p>
+<p class="warning"><b>تنبيه مهم:</b> زر التجربة لا يرسل أي معاملة إلى البلوكشين، ولا ينشئ USDT، ولا يضيف رصيداً إلى Trust Wallet. إيصال التجربة محلي داخل هذه الصفحة فقط. هذا الموقع ليس تابعاً لـTether.</p>
 <div class="row">
 <button id="connect">اتصال بـ Trust Wallet</button>
 <button id="disconnect" class="secondary" disabled>قطع الاتصال</button>
 </div>
-<div id="network" class="status" style="margin-top:12px">غير متصل — الشبكة المطلوبة: Nile Testnet فقط</div>
+<div id="network" class="status" style="margin-top:12px">غير متصل — TRON Mainnet (اتصال فقط)</div>
 </header>
+
 <section class="card">
-<h2>حالة المحفظة</h2>
+<h2>المحفظة المتصلة</h2>
 <div id="account" class="status">لم يتم ربط أي محفظة.</div>
-<p class="small">الاتصال يطلب موافقتك داخل المحفظة. لا تدخل عبارة الاسترداد أو المفتاح الخاص في الموقع، ولا توافق على أي طلب غير مفهوم.</p>
+<p class="small">الاتصال للعرض فقط. لا تدخل عبارة الاسترداد أو المفتاح الخاص، ولا توافق على أي طلب توقيع أو معاملة.</p>
 </section>
+
 <section class="card">
-<h2>حول الاختبار</h2>
-<p class="muted">يستخدم هذا التطبيق WalletConnect لطلب اتصال بمحفظة متوافقة مع TRON Nile. قد لا تعرض بعض إصدارات Trust Wallet شبكة Nile أو تدعمها؛ إذا رفضت المحفظة الشبكة فلن يتم الاتصال.</p>
-<p class="small">لا توجد هنا وظيفة إرسال أو توقيع معاملات. لا تستخدم هذا المختبر لإثبات امتلاك USDT أو لإقناع أي شخص بوجود رصيد حقيقي.</p>
-<a href="https://nile.tronscan.org/" target="_blank" rel="noopener noreferrer">مستكشف شبكة Nile التجريبية</a>
+<h2>محاكاة إرسال رمز تجريبي</h2>
+<p class="muted">أدخل عنوان TRON والمبلغ لعرض إيصال تجريبي. لن يُرسل الرمز فعلياً ولن يتغير أي رصيد.</p>
+<label for="recipient">عنوان المستلم على TRON</label>
+<input id="recipient" type="text" inputmode="text" autocomplete="off" placeholder="يبدأ عادةً بالحرف T">
+<label for="amount">المبلغ التجريبي</label>
+<input id="amount" type="number" min="0.000001" max="1000000" step="0.000001" placeholder="مثال: 10">
+<div class="row" style="margin-top:14px">
+<button id="simulate">عرض إيصال تجريبي</button>
+<button id="clear" class="secondary">مسح</button>
+</div>
+<div id="receipt" aria-live="polite"></div>
 </section>
-<footer class="small">الشبكة المسموح بها في هذا التطبيق: TRON Nile Testnet فقط. معرّف WalletConnect عام خاص بواجهة التطبيق، وليس مفتاح محفظة.</footer>
+
+<section class="card">
+<h2>ما الذي يفعله هذا المختبر؟</h2>
+<ul class="muted">
+<li>يربط المحفظة عبر WalletConnect على TRON Mainnet دون طلب توقيع.</li>
+<li>يعرض عنوان المحفظة التي وافقت على الاتصال.</li>
+<li>ينشئ إيصال محاكاة محلياً فقط، وليس معرّف معاملة حقيقياً.</li>
+<li>لا ينشر عقداً ولا ينشئ رمزاً ولا يرسل USDT أو TRC20.</li>
+</ul>
+<p class="small">لإظهار رمز مستقل فعلياً في محفظة، يلزم عقد رمز منشور ومعرّف عقد موثّق، وسيظهر كرمز منفصل لا كـUSDT الرسمي. هذا الإصدار لا ينفّذ نشر عقود أو تحويلات.</p>
+<a href="https://tronscan.org/" target="_blank" rel="noopener noreferrer">مستكشف TRON Mainnet</a>
+</section>
+<footer class="small">TRON Mainnet — اتصال قراءة/عرض فقط. لا توجد معاملة بلوكشين في هذه الصفحة.</footer>
 </main>
 <script type="module">
 import { WalletConnectWallet } from "https://esm.sh/@tronweb3/walletconnect-tron?bundle";
@@ -42,19 +66,16 @@ import { WalletConnectWallet } from "https://esm.sh/@tronweb3/walletconnect-tron
 const PROJECT_ID = "845bd1f997cbaf76f16059b2579939d2";
 const $ = id => document.getElementById(id);
 let wallet = null;
-let connectedAddress = "";
 
-function show(id, value) { $(id).textContent = value; }
 function setConnected(address) {
-  connectedAddress = address || "";
-  if (connectedAddress) {
-    show("network", "متصل عبر WalletConnect — TRON Nile Testnet");
-    show("account", connectedAddress);
+  if (address) {
+    $("network").textContent = "متصل عبر WalletConnect — TRON Mainnet (دون توقيع أو إرسال)";
+    $("account").textContent = address;
     $("connect").disabled = true;
     $("disconnect").disabled = false;
   } else {
-    show("network", "غير متصل — الشبكة المطلوبة: Nile Testnet فقط");
-    show("account", "لم يتم ربط أي محفظة.");
+    $("network").textContent = "غير متصل — TRON Mainnet (اتصال فقط)";
+    $("account").textContent = "لم يتم ربط أي محفظة.";
     $("connect").disabled = false;
     $("disconnect").disabled = true;
   }
@@ -63,13 +84,13 @@ function setConnected(address) {
 function getWallet() {
   if (!wallet) {
     wallet = new WalletConnectWallet({
-      network: "tron:0xcd8690dc",
+      network: "tron:0x2b6653dc",
       options: {
         relayUrl: "wss://relay.walletconnect.com",
         projectId: PROJECT_ID,
         metadata: {
-          name: "USDT_FLASH Test Lab",
-          description: "Read-only wallet connection test on TRON Nile Testnet",
+          name: "TRON Demo Lab",
+          description: "Read-only wallet connection and local token transfer simulation",
           url: "https://tayebiahmed.github.io/usdt_flash/",
           icons: []
         }
@@ -84,33 +105,68 @@ function getWallet() {
 
 $("connect").addEventListener("click", async () => {
   $("connect").disabled = true;
-  show("network", "جارٍ فتح نافذة WalletConnect… اختر Trust Wallet وتحقق من الشبكة.");
+  $("network").textContent = "جارٍ فتح WalletConnect… اختر Trust Wallet وتحقق من الشبكة.";
   try {
-    const activeWallet = getWallet();
-    const result = await activeWallet.connect();
-    if (!result?.address) throw new Error("لم تُرجع المحفظة عنواناً. تحقق من قبول الاتصال وشبكة Nile.");
+    const result = await getWallet().connect();
+    if (!result?.address) throw new Error("لم يتم إرجاع عنوان المحفظة.");
     setConnected(result.address);
   } catch (error) {
     setConnected("");
-    show("network", "تعذر الاتصال: " + (error?.message || String(error)) + " — قد لا تدعم المحفظة Nile Testnet.");
+    $("network").textContent = "تعذر الاتصال: " + (error?.message || String(error));
   }
 });
 
 $("disconnect").addEventListener("click", async () => {
-  try {
-    if (wallet) await wallet.disconnect();
-  } catch (error) {
-    show("network", "تعذر قطع الاتصال بالكامل: " + (error?.message || String(error)));
-  } finally {
-    setConnected("");
+  try { if (wallet) await wallet.disconnect(); }
+  catch (error) { $("network").textContent = "تعذر قطع الاتصال: " + (error?.message || String(error)); }
+  finally { setConnected(""); }
+});
+
+$("simulate").addEventListener("click", () => {
+  const recipient = $("recipient").value.trim();
+  const amount = Number($("amount").value);
+  if (!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(recipient)) {
+    $("receipt").style.display = "block";
+    $("receipt").textContent = "تحقق من عنوان TRON: يجب أن يكون عنواناً صحيح البنية ويبدأ بالحرف T.";
+    return;
   }
+  if (!Number.isFinite(amount) || amount <= 0 || amount > 1000000) {
+    $("receipt").style.display = "block";
+    $("receipt").textContent = "أدخل مبلغاً تجريبياً أكبر من صفر.";
+    return;
+  }
+  const ref = "DEMO-" + new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14);
+  $("receipt").style.display = "block";
+  $("receipt").innerHTML = "";
+  const lines = [
+    ["الحالة", "محاكاة محلية فقط — لم تُرسل معاملة"],
+    ["نوع الرمز", "DEMO TOKEN (ليس USDT)"],
+    ["المبلغ التجريبي", amount.toLocaleString("en-US", {maximumFractionDigits: 6})],
+    ["المستلم", recipient],
+    ["مرجع الإيصال المحلي", ref],
+    ["رسوم الشبكة", "0 — لم يحدث اتصال لإرسال معاملة"]
+  ];
+  for (const [label, value] of lines) {
+    const row = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    row.append(strong, document.createTextNode(value));
+    $("receipt").appendChild(row);
+  }
+});
+
+$("clear").addEventListener("click", () => {
+  $("recipient").value = "";
+  $("amount").value = "";
+  $("receipt").style.display = "none";
+  $("receipt").textContent = "";
 });
 
 try {
   const existing = await getWallet().checkConnectStatus();
   if (existing?.address) setConnected(existing.address);
 } catch (_) {
-  // No prior WalletConnect session; remain disconnected.
+  // No previous WalletConnect session.
 }
 </script>
 </body></html>
