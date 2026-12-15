@@ -1,137 +1,151 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220">
-<title>Demo USDT — Sepolia Lab</title>
+<title>مختبر Demo USDT — شبكة Sepolia</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263650;--text:#edf4ff;--muted:#9aabc3;--accent:#69d5b2;--warn:#ffd27a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1b3450 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{width:min(760px,92vw);margin:42px auto;padding-bottom:40px}.brand{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:800;text-transform:uppercase}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:12px 0}p{color:var(--muted)}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263650;--text:#edf4ff;--muted:#a9b8ce;--accent:#69d5b2;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1b3450 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(760px,92vw);margin:32px auto;padding-bottom:40px}.brand{font-size:13px;letter-spacing:.04em;color:var(--accent);font-weight:800}
+h1{font-size:clamp(29px,6vw,46px);line-height:1.25;margin:12px 0}p{color:var(--muted)}
 .warning{border:1px solid #8b6831;background:#332713;color:#ffe3a8;padding:16px;border-radius:14px;font-weight:650;margin:22px 0}
-.panel{background:linear-gradient(145deg,#17243a,#101a2b);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 16px 40px #0003}
+.panel{background:linear-gradient(145deg,#17243a,#101a2b);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 16px 40px #0003}
 .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.label{color:var(--muted);font-size:13px}.value{font-weight:700;overflow-wrap:anywhere}
-button{border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#071b19;font-weight:800;font-size:15px;cursor:pointer}button.secondary{background:#24354e;color:var(--text);border:1px solid #3b5273}button:disabled{opacity:.45;cursor:not-allowed}
-.status{padding:11px 13px;border-radius:10px;background:#0b1423;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
+button{border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#071b19;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}button.secondary{background:#24354e;color:var(--text);border:1px solid #3b5273}button:disabled{opacity:.45;cursor:not-allowed}
+.status{padding:12px 14px;border-radius:10px;background:#0b1423;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
 code{color:#a8e7d4;overflow-wrap:anywhere}.small{font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}
+a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7px 0}.ltr{direction:ltr;text-align:left;unicode-bidi:embed}
 </style>
 </head>
 <body>
 <main>
-<div class="brand">Educational blockchain lab</div>
-<h1>Demo USDT <span style="color:var(--accent)">(Sepolia)</span></h1>
-<p>Connect a compatible wallet, verify the test network, and optionally request the wallet to display the educational token.</p>
-<div class="warning">TESTNET ONLY · NO VALUE · NOT OFFICIAL USDT · NOT ISSUED BY TETHER. This token cannot be redeemed and is not real money.</div>
+<div class="brand">مختبر تعليمي لتقنية البلوكشين</div>
+<h1>Demo USDT <span style="color:var(--accent)">(شبكة Sepolia)</span></h1>
+<p>واجهة تعليمية لاختبار الاتصال بمحفظة رقمية على شبكة إيثيريوم التجريبية، وعرض رمز تجريبي بعد نشر عقده.</p>
+<div class="warning">للاختبار فقط · لا قيمة مالية له · ليس USDT الرسمي · غير صادر عن Tether. لا يمكن استبدال هذا الرمز بأموال حقيقية ولا يمثل رصيداً نقدياً.</div>
 <section class="panel">
-  <div class="row"><div><div class="label">Network</div><div class="value">Ethereum Sepolia · Chain ID 11155111</div></div><span id="networkState" class="label">Not connected</span></div>
-  <div class="actions"><button id="connectBtn">Connect wallet</button><button id="switchBtn" class="secondary" disabled>Switch to Sepolia</button></div>
-  <div id="walletStatus" class="status" role="status" aria-live="polite">No wallet connected. This page never asks for a recovery phrase or private key.</div>
+  <div class="row"><div><div class="label">الشبكة المطلوبة</div><div class="value">Ethereum Sepolia · Chain ID 11155111</div></div><span id="networkState" class="label">غير متصل</span></div>
+  <div class="actions"><button id="connectBtn">ربط المحفظة</button><button id="switchBtn" class="secondary" disabled>التحويل إلى Sepolia</button></div>
+  <div id="walletStatus" class="status" role="status" aria-live="polite">لم يتم ربط أي محفظة. لن تطلب منك هذه الصفحة عبارة الاسترداد أو المفتاح الخاص مطلقاً.</div>
+  <p class="small">إذا لم تظهر نافذة الربط، افتح هذا الموقع من داخل متصفح DApp في Trust Wallet، وليس من Chrome أو المتصفح العادي. اضغط على زر ربط المحفظة بعد فتح الموقع داخل المحفظة.</p>
 </section>
 <section class="panel">
-  <div class="row"><div><div class="label">Token name</div><div class="value">Demo USDT (Sepolia)</div></div><div><div class="label">Symbol</div><div class="value">tUSDT</div></div></div>
-  <div style="margin-top:15px"><div class="label">Contract address</div><div id="contractAddress" class="value">Not deployed yet</div></div>
-  <div class="actions"><button id="addBtn" disabled>Add tUSDT to wallet</button><button id="copyBtn" class="secondary" disabled>Copy contract address</button></div>
-  <div id="tokenStatus" class="status" role="status" aria-live="polite">Waiting for the public Sepolia deployment record.</div>
+  <div class="row"><div><div class="label">اسم الرمز</div><div class="value">Demo USDT (Sepolia)</div></div><div><div class="label">الاختصار</div><div class="value">tUSDT</div></div></div>
+  <div style="margin-top:15px"><div class="label">عنوان العقد</div><div id="contractAddress" class="value ltr">لم يتم نشر العقد بعد</div></div>
+  <div class="actions"><button id="addBtn" disabled>إضافة tUSDT إلى المحفظة</button><button id="copyBtn" class="secondary" disabled>نسخ عنوان العقد</button></div>
+  <div id="tokenStatus" class="status" role="status" aria-live="polite">لم يتم نشر سجل العقد بعد. سيبقى زر الإضافة معطلاً إلى أن يتوفر سجل نشر صحيح على Sepolia.</div>
 </section>
 <section class="panel">
-  <strong>How to use in Trust Wallet</strong>
+  <strong>طريقة الاستخدام مع Trust Wallet</strong>
   <ol>
-    <li>Open this page inside Trust Wallet's DApp browser, or use a compatible injected wallet.</li>
-    <li>Connect and switch to Ethereum Sepolia (test network).</li>
-    <li>After the contract has been deployed, choose “Add tUSDT to wallet” and review the wallet's import prompt.</li>
+    <li>افتح تطبيق Trust Wallet على هاتفك.</li>
+    <li>انتقل إلى متصفح DApp داخل التطبيق وافتح رابط هذا الموقع.</li>
+    <li>اضغط «ربط المحفظة» ووافق على طلب الاتصال الذي تعرضه المحفظة.</li>
+    <li>تأكد من اختيار شبكة Ethereum Sepolia التجريبية.</li>
+    <li>بعد نشر العقد والتحقق من عنوانه، يمكنك طلب إضافة الرمز التجريبي إلى قائمة رموز المحفظة.</li>
   </ol>
-  <p class="small">Wallet support varies. If the wallet does not offer token import, use its custom-token screen and enter the verified contract address, Ethereum Sepolia network, and 18 decimals. Never import a token based only on its symbol.</p>
+  <p class="small">قد يختلف دعم استيراد الرموز حسب إصدار المحفظة. لا تضف أي رمز اعتماداً على الاختصار فقط؛ تحقق دائماً من عنوان العقد والشبكة. هذا الرمز تعليمي ولا يساوي USDT الحقيقي.</p>
 </section>
-<footer>Educational demonstration only. Verify the network and contract address independently on Sepolia Etherscan. Never represent this token or its balance as official USDT.</footer>
+<footer>مشروع تعليمي فقط. تحقق من الشبكة وعنوان العقد على مستكشف Sepolia قبل أي تفاعل. لا تمثل هذا الرمز أو رصيده على أنه USDT الرسمي.</footer>
 </main>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
   const SEPOLIA = "0xaa36a7";
   let provider = null, account = null, contractAddress = null;
-  const walletMessage = (message) => $("walletStatus").textContent = message;
-  const tokenMessage = (message) => $("tokenStatus").textContent = message;
-  const short = (value) => value ? value.slice(0, 6) + "…" + value.slice(-4) : "";
+  const walletMessage = (message) => { $("walletStatus").textContent = message; };
+  const tokenMessage = (message) => { $("tokenStatus").textContent = message; };
+
+  function findProvider() {
+    if (window.ethereum) return window.ethereum;
+    if (window.trustwallet && window.trustwallet.ethereum) return window.trustwallet.ethereum;
+    if (window.web3 && window.web3.currentProvider) return window.web3.currentProvider;
+    return null;
+  }
 
   async function loadDeployment() {
     try {
       const response = await fetch("./deployments/sepolia.json", {cache:"no-store"});
-      if (!response.ok) throw new Error("Deployment record is not published yet.");
+      if (!response.ok) throw new Error("لا يوجد سجل نشر متاح حالياً.");
       const data = await response.json();
       if (Number(data.chainId) !== 11155111 || data.symbol !== "tUSDT" || !/^0x[a-fA-F0-9]{40}$/.test(data.contractAddress)) {
-        throw new Error("Deployment record failed network or token identity checks.");
+        throw new Error("فشل التحقق من شبكة العقد أو بيانات الرمز.");
       }
       contractAddress = data.contractAddress;
       $("contractAddress").textContent = contractAddress;
       $("addBtn").disabled = false;
       $("copyBtn").disabled = false;
-      tokenMessage("Verified deployment record: " + data.name + " · " + data.symbol + " · Sepolia only. " + (data.explorerUrl || ""));
+      tokenMessage("تم العثور على سجل نشر تجريبي صحيح على شبكة Sepolia. تحقق من عنوان العقد قبل إضافته.");
+      refreshNetwork().catch(() => {});
     } catch (error) {
-      tokenMessage(error.message + " The import button stays disabled until a valid Sepolia deployment record exists.");
+      tokenMessage(error.message + " سيبقى زر الإضافة معطلاً حتى نشر سجل صحيح على Sepolia.");
     }
   }
 
   async function refreshNetwork() {
-    if (!provider) return;
+    if (!provider || !account) return false;
     const chainId = await provider.request({method:"eth_chainId"});
-    const ok = chainId.toLowerCase() === SEPOLIA;
-    $("networkState").textContent = ok ? "Sepolia verified" : "Wrong network";
+    const ok = String(chainId).toLowerCase() === SEPOLIA;
+    $("networkState").textContent = ok ? "متصل بشبكة Sepolia" : "شبكة غير صحيحة";
     $("switchBtn").disabled = ok;
     $("addBtn").disabled = !ok || !contractAddress;
     return ok;
   }
 
   $("connectBtn").addEventListener("click", async () => {
-    if (!window.ethereum) {
-      walletMessage("No injected wallet found. Open this page in the Trust Wallet DApp browser or a compatible wallet browser.");
+    provider = findProvider();
+    if (!provider || typeof provider.request !== "function") {
+      walletMessage("لم نعثر على محفظة متصلة بالمتصفح. افتح تطبيق Trust Wallet ثم افتح متصفح DApp من داخله، وادخل إلى رابط الموقع هناك. فتح الرابط في Chrome العادي لا يربط المحفظة تلقائياً.");
       return;
     }
     try {
-      provider = window.ethereum;
+      walletMessage("يرجى تأكيد طلب الاتصال داخل تطبيق المحفظة…");
       const accounts = await provider.request({method:"eth_requestAccounts"});
       account = accounts && accounts[0];
-      if (!account) throw new Error("Wallet did not return an account.");
-      walletMessage("Connected: " + account);
+      if (!account) throw new Error("لم تُرجع المحفظة أي حساب.");
+      walletMessage("تم ربط المحفظة بنجاح: " + account);
+      $("connectBtn").textContent = "المحفظة متصلة";
       await refreshNetwork();
-      $("connectBtn").textContent = "Wallet connected";
-      $("switchBtn").disabled = (await provider.request({method:"eth_chainId"})).toLowerCase() === SEPOLIA;
-    } catch (error) { walletMessage(error.message || "Wallet connection was not completed."); }
+    } catch (error) {
+      walletMessage(error.code === 4001 ? "رفضت طلب الاتصال. يمكنك المحاولة مجدداً عند رغبتك." : (error.message || "تعذر إكمال الاتصال بالمحفظة."));
+    }
   });
 
   $("switchBtn").addEventListener("click", async () => {
-    if (!provider) return;
+    if (!provider) { walletMessage("اربط المحفظة أولاً."); return; }
     try {
       await provider.request({method:"wallet_switchEthereumChain",params:[{chainId:SEPOLIA}]});
       await refreshNetwork();
-      walletMessage("Wallet is now connected to Ethereum Sepolia.");
+      walletMessage("تم اختيار شبكة Ethereum Sepolia التجريبية.");
     } catch (error) {
-      walletMessage(error.code === 4902 ? "Sepolia is not configured in this wallet. Add Ethereum Sepolia in the wallet's network settings, then retry." : (error.message || "Could not switch network."));
+      walletMessage(error.code === 4902 ? "شبكة Sepolia غير مضافة في المحفظة. أضف شبكة Ethereum Sepolia من إعدادات الشبكات التجريبية في المحفظة ثم أعد المحاولة." : (error.message || "تعذر تغيير الشبكة."));
     }
   });
 
   $("addBtn").addEventListener("click", async () => {
     if (!provider || !contractAddress) return;
     try {
-      if (!(await refreshNetwork())) { tokenMessage("Switch to Sepolia before importing this test token."); return; }
+      if (!(await refreshNetwork())) { tokenMessage("حوّل المحفظة إلى شبكة Sepolia أولاً."); return; }
       const added = await provider.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:contractAddress,symbol:"tUSDT",decimals:18}}});
-      tokenMessage(added ? "Wallet accepted the tUSDT display request. This remains a valueless Sepolia test token." : "The wallet did not confirm adding the token.");
-    } catch (error) { tokenMessage(error.message || "The wallet could not add this token."); }
+      tokenMessage(added ? "قبلت المحفظة طلب عرض tUSDT. هذا رمز تجريبي بلا قيمة مالية." : "لم تؤكد المحفظة إضافة الرمز.");
+    } catch (error) { tokenMessage(error.message || "تعذر طلب إضافة الرمز إلى المحفظة."); }
   });
 
   $("copyBtn").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(contractAddress); tokenMessage("Contract address copied. Confirm it on Sepolia Etherscan before importing."); }
-    catch (_) { tokenMessage("Clipboard access is unavailable. Select and copy the address shown above."); }
+    try { await navigator.clipboard.writeText(contractAddress); tokenMessage("تم نسخ عنوان العقد. تحقق منه على مستكشف Sepolia قبل الاستيراد."); }
+    catch (_) { tokenMessage("تعذر النسخ التلقائي. حدد عنوان العقد وانسخه يدوياً."); }
   });
 
-  if (window.ethereum) {
-    window.ethereum.on?.("chainChanged", () => refreshNetwork().catch(() => {}));
-    window.ethereum.on?.("accountsChanged", (accounts) => {
+  provider = findProvider();
+  if (provider && provider.on) {
+    provider.on("chainChanged", () => refreshNetwork().catch(() => {}));
+    provider.on("accountsChanged", (accounts) => {
       account = accounts && accounts[0];
-      walletMessage(account ? "Connected: " + account : "Wallet disconnected.");
-      if (!account) { $("connectBtn").textContent = "Connect wallet"; $("networkState").textContent = "Not connected"; }
+      walletMessage(account ? "المحفظة متصلة: " + account : "تم فصل المحفظة.");
+      if (!account) { $("connectBtn").textContent = "ربط المحفظة"; $("networkState").textContent = "غير متصل"; $("switchBtn").disabled = true; $("addBtn").disabled = true; }
+      else refreshNetwork().catch(() => {});
     });
   }
   loadDeployment();
