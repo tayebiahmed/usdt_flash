@@ -17,7 +17,7 @@ h1{margin:0 0 8px;font-size:30px}.muted{color:var(--muted);line-height:1.7}.warn
 <div class="row"><button id="connect">اتصال بمحفظة TronLink</button><span id="network" class="status">لم يتم الاتصال</span></div></header>
 <section class="card"><h2>إعداد العقد</h2><label for="contract">عنوان عقد الرمز التجريبي المنشور على Nile</label><input id="contract" placeholder="ألصق عنوان العقد بعد نشره"><p class="small">لا يوجد عقد منشور تلقائياً. يجب نشر العقد على Nile أولاً ثم إدخال عنوانه هنا.</p>
 <div class="row"><button id="balance">قراءة رصيدي</button><div id="balanceOut" class="status">—</div></div></section>
-<section class="card"><h2>إرسال رمز تجريبي</h2><label for="to">عنوان المستلم على Nile</label><input id="to" placeholder="T...">
+<section class="card"><h2>إرسال رمز تجريبي</h2><label for="to">عنوان الاستقبال (Trust Wallet)</label><input id="to" value="TVpLvUg7xnf9jPRzmBBVhN72uv2F7o7eoH" placeholder="T..."><p class="small">تم وضع عنوان الاستقبال الذي زودتنا به. هذا العنوان لا يعني أن Trust Wallet تدعم شبكة Nile؛ تحقق من دعم الشبكة داخل المحفظة قبل الاختبار.</p>
 <label for="amount">الكمية (6 منازل عشرية)</label><input id="amount" type="number" min="0.000001" step="0.000001" placeholder="مثال: 1">
 <button id="send">إرسال بعد موافقة المحفظة</button><p id="result" class="status">لم يتم إرسال أي معاملة.</p></section>
 <footer class="small">الشبكة المطلوبة: TRON Nile Testnet فقط. لا تدخل عبارة الاسترداد أو المفتاح الخاص في هذا الموقع. كل معاملة تتطلب موافقة صريحة داخل المحفظة.</footer>
