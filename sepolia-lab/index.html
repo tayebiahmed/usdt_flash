@@ -25,6 +25,14 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
 <h1>Demo USDT <span style="color:var(--accent)">(شبكة Sepolia)</span></h1>
 <p>واجهة تعليمية لاختبار الاتصال بمحفظة MetaMask على شبكة إيثيريوم التجريبية، وعرض رمز تجريبي بعد نشر عقده.</p>
 <div class="warning">للاختبار فقط · لا قيمة مالية له · ليس USDT الرسمي · غير صادر عن Tether. لا يمكن استبدال هذا الرمز بأموال حقيقية ولا يمثل رصيداً نقدياً.</div>
+<section class="panel" id="rpcPanel">
+  <strong>إعداد اتصال Alchemy Sepolia</strong>
+  <p class="small">الصق رابط HTTPS الخاص بتطبيق Sepolia هنا. يستخدم هذا الحقل الرابط مؤقتاً في هذه الجلسة فقط؛ لا يُحفظ في GitHub أو المتصفح. تنبيه: أي رابط API يُستخدم من صفحة عامة يمكن رؤيته في أدوات الشبكة بالمتصفح.</p>
+  <label class="label" for="rpcUrl">Alchemy Sepolia HTTPS URL</label>
+  <input id="rpcUrl" type="password" autocomplete="off" spellcheck="false" placeholder="https://eth-sepolia.g.alchemy.com/v2/..." style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
+  <div class="actions"><button id="testRpcBtn" type="button">اختبار الاتصال</button><button id="clearRpcBtn" class="secondary" type="button">مسح الرابط</button></div>
+  <div id="rpcStatus" class="status" role="status" aria-live="polite">لم يتم اختبار الاتصال بعد.</div>
+</section>
 <section class="panel">
   <div class="row"><div><div class="label">الشبكة المطلوبة</div><div class="value">Ethereum Sepolia · Chain ID 11155111</div></div><span id="networkState" class="label">غير متصل</span></div>
   <div class="actions"><button id="connectBtn">ربط المحفظة</button><button id="switchBtn" class="secondary" disabled>التحويل إلى Sepolia</button></div>
@@ -76,6 +84,22 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
 <script>
 (() => {
  const $=id=>document.getElementById(id), SEPOLIA="0xaa36a7";
+ $("testRpcBtn").addEventListener("click",async()=>{
+  const url=$("rpcUrl").value.trim();
+  if(!/^https:\/\/eth-sepolia\.g\.alchemy\.com\/v2\/[A-Za-z0-9_-]+$/.test(url)){
+   msg("rpcStatus","أدخل رابط Alchemy HTTPS صحيحاً لشبكة Sepolia.");return;
+  }
+  $("testRpcBtn").disabled=true;msg("rpcStatus","جارٍ اختبار الاتصال…");
+  try{
+   const call=async(method)=>{const response=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params:[]})});if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();if(data.error)throw Error(data.error.message||"RPC error");return data.result;};
+   const chain=await call("eth_chainId");
+   if(String(chain).toLowerCase()!=="0xaa36a7")throw Error("هذا الرابط لا يشير إلى Sepolia. Chain ID: "+chain);
+   const block=await call("eth_blockNumber");
+   msg("rpcStatus","نجح الاتصال بـ Ethereum Sepolia. Chain ID: 11155111 · آخر كتلة: "+parseInt(block,16)+". لم يتم توقيع أو إرسال أي معاملة.");
+  }catch(e){msg("rpcStatus","فشل اختبار الاتصال: "+(e.message||"تعذر الوصول إلى RPC."));}
+  finally{$("testRpcBtn").disabled=false;}
+ });
+ $("clearRpcBtn").addEventListener("click",()=>{$("rpcUrl").value="";msg("rpcStatus","تم مسح الرابط من الحقل.");});
  let provider=null,account=null,contractAddress=null;
  const msg=(id,s)=>$(id).textContent=s;
  function findProvider(){return window.ethereum&&typeof window.ethereum.request==="function"?window.ethereum:(window.trustwallet&&window.trustwallet.ethereum?window.trustwallet.ethereum:null);}
@@ -113,21 +137,6 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
    const ok=await provider.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:contractAddress,symbol:"tUSDT",decimals:18}}});
    msg("tokenStatus",ok?"قبلت المحفظة إضافة tUSDT التجريبي.":"لم تؤكد المحفظة إضافة الرمز.");
   }catch(e){msg("tokenStatus",e.message||"تعذر إضافة الرمز.");}
- });
- $("sendBtn").addEventListener("click",async()=>{
-  if(!provider||!account||!contractAddress)return;
-  const to=$("recipientAddress").value.trim(),s=$("sendAmount").value.trim();
-  if(!/^0x[a-fA-F0-9]{40}$/.test(to)){msg("sendStatus","أدخل عنوان Ethereum صحيحاً.");return;}
-  if(!/^(?:0|[1-9]\d*)(?:\.\d{1,18})?$/.test(s)||Number(s)<=0){msg("sendStatus","أدخل مبلغاً موجباً صحيحاً بحد أقصى 18 منزلة عشرية.");return;}
-  try{
-   if(!(await refresh())){msg("sendStatus","يجب اختيار شبكة Sepolia.");return;}
-   const [w,frac=""]=s.split("."),units=BigInt(w)*10n**18n+BigInt((frac+"0".repeat(18)).slice(0,18));
-   const data="0xa9059cbb"+to.slice(2).toLowerCase().padStart(64,"0")+units.toString(16).padStart(64,"0");
-   msg("sendStatus","راجع الشبكة والعقد والمبلغ في نافذة المحفظة. لا توافق إذا لم تكن شبكة Sepolia ورمز tUSDT التجريبي.");
-   const hash=await provider.request({method:"eth_sendTransaction",params:[{from:account,to:contractAddress,data}]});
-   msg("sendStatus","أُرسلت المعاملة إلى Sepolia. الهاش: "+hash+" — انتظر التأكيد على الشبكة.");
-   const link=document.createElement("a");link.href="https://sepolia.etherscan.io/tx/"+hash;link.target="_blank";link.rel="noopener noreferrer";link.textContent="عرض المعاملة على Sepolia Etherscan";$("sendStatus").appendChild(document.createElement("br"));$("sendStatus").appendChild(link);
-  }catch(e){msg("sendStatus",e.code===4001?"رفضت المعاملة؛ لم يتم الإرسال.":(e.message||"تعذر إرسال المعاملة."));}
  });
  $("copyBtn").addEventListener("click",async()=>{if(!contractAddress)return;try{await navigator.clipboard.writeText(contractAddress);msg("tokenStatus","تم نسخ عنوان العقد.");}catch(e){msg("tokenStatus","انسخ عنوان العقد يدوياً.");}});
  $("simulateBtn").addEventListener("click",()=>{
