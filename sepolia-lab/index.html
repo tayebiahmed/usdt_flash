@@ -86,7 +86,7 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   const url=$("rpcUrl").value.trim();
   let parsed;
   try{parsed=new URL(url);}catch{msg("rpcStatus","أدخل رابط RPC صالحاً.");return;}
-  if(parsed.protocol!=="https:"||!/(^|\\.)((alchemy\\.com)|(infura\\.io)|(sepolia\\.org))$/i.test(parsed.hostname)){
+  if(parsed.protocol!=="https:"||!/(^|\.)((alchemy\.com)|(infura\.io)|(sepolia\.org))$/i.test(parsed.hostname)){
    msg("rpcStatus","استخدم رابط HTTPS موثوقاً لشبكة Sepolia.");return;
   }
   $("testRpcBtn").disabled=true;msg("rpcStatus","جارٍ اختبار الاتصال…");
