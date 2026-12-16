@@ -27,9 +27,9 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
 <div class="warning">للاختبار فقط · لا قيمة مالية له · ليس USDT الرسمي · غير صادر عن Tether. لا يمكن استبدال هذا الرمز بأموال حقيقية ولا يمثل رصيداً نقدياً.</div>
 <section class="panel" id="rpcPanel">
   <strong>إعداد اتصال Alchemy Sepolia</strong>
-  <p class="small">أدخل API Token فقط؛ سيُضاف تلقائياً إلى رابط Alchemy الثابت لشبكة Sepolia. لا يُحفظ الرمز في GitHub أو تخزين المتصفح. تنبيه: سيظهر الرمز ضمن طلبات الشبكة أثناء الاستخدام، لذا قيّد المفتاح من لوحة Alchemy بنطاق موقعك وحدود الاستخدام.</p>
-  <label class="label" for="apiToken">Alchemy API Token</label>
-  <input id="apiToken" type="password" autocomplete="off" spellcheck="false" placeholder="الصق API Token هنا" style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
+  <p class="small">يستخدم المختبر رابط RPC العام لشبكة Sepolia افتراضياً. يمكنك إدخال رابط RPC خاص بك أثناء الاستخدام؛ لا يُحفظ الرابط في GitHub أو تخزين المتصفح. لا تدخل المفتاح الخاص للمحفظة في هذه الصفحة.</p>
+  <label class="label" for="rpcUrl">Sepolia RPC URL</label>
+  <input id="rpcUrl" type="url" autocomplete="off" spellcheck="false" value="https://rpc.sepolia.org" placeholder="https://rpc.sepolia.org" style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
   <div class="actions"><button id="testRpcBtn" type="button">اختبار الاتصال</button><button id="clearRpcBtn" class="secondary" type="button">مسح الرابط</button></div>
   <div id="rpcStatus" class="status" role="status" aria-live="polite">لم يتم اختبار الاتصال بعد.</div>
 </section>
@@ -83,11 +83,12 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
  let provider=null, account=null;
  const msg=(id,s)=>{const el=$(id);if(el)el.textContent=s;};
  async function testRpc(){
-  const token=$("apiToken").value.trim();
-  if(!/^[A-Za-z0-9_-]+$/.test(token)){
-   msg("rpcStatus","أدخل API Token صالحاً فقط دون الرابط أو مسافات.");return;
+  const url=$("rpcUrl").value.trim();
+  let parsed;
+  try{parsed=new URL(url);}catch{msg("rpcStatus","أدخل رابط RPC صالحاً.");return;}
+  if(parsed.protocol!=="https:"||!/(^|\\.)((alchemy\\.com)|(infura\\.io)|(sepolia\\.org))$/i.test(parsed.hostname)){
+   msg("rpcStatus","استخدم رابط HTTPS موثوقاً لشبكة Sepolia.");return;
   }
-  const url="https://eth-sepolia.g.alchemy.com/v2/"+token;
   $("testRpcBtn").disabled=true;msg("rpcStatus","جارٍ اختبار الاتصال…");
   try{
    const call=async(method)=>{const response=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params:[]})});if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();if(data.error)throw Error(data.error.message||"RPC error");return data.result;};
@@ -99,7 +100,7 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   finally{$("testRpcBtn").disabled=false;}
  }
  $("testRpcBtn").addEventListener("click",testRpc);
- $("clearRpcBtn").addEventListener("click",()=>{$("apiToken").value="";msg("rpcStatus","تم مسح API Token من الحقل.");});
+ $("clearRpcBtn").addEventListener("click",()=>{$("rpcUrl").value="https://rpc.sepolia.org";msg("rpcStatus","تمت إعادة رابط RPC العام الافتراضي.");});
  function findProvider(){
   if(window.ethereum)return window.ethereum;
   if(window.ethereum?.providers){return window.ethereum.providers.find(p=>p.isMetaMask)||window.ethereum.providers[0];}
