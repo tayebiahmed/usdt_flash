@@ -24,7 +24,7 @@ async function main() {
     contractAddress: address,
     deployer: await deployer.getAddress(),
     explorerUrl: `https://sepolia.etherscan.io/address/${address}`,
-    disclaimer: "SEPOLIA EDUCATIONAL TOKEN ONLY. NO FINANCIAL VALUE. NOT TRUEUSD OR TETHER USDT."
+    disclaimer: "SEPOLIA EDUCATIONAL TUSDT TOKEN ONLY. NO FINANCIAL VALUE. NOT TRUEUSD OR TETHER USDT."
   };
 
   const output = path.join(__dirname, "..", "deployments", "sepolia.json");
