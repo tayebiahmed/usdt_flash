@@ -41,6 +41,23 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
 </section>
 
 
+<section class="panel" id="tokenPanel">
+  <strong>رصيد وإرسال TUSDT التعليمي</strong>
+  <p class="small">رمز مستقل على Sepolia بلا قيمة مالية، وليس USDT أو TrueUSD. الرمز المعتمد في العقد هو TUSDT-EDU لتفادي الالتباس.</p>
+  <label class="label" for="tokenContract">عنوان عقد TUSDT-EDU المنشور على Sepolia</label>
+  <input id="tokenContract" autocomplete="off" spellcheck="false" placeholder="0x..." style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
+  <div class="actions"><button id="loadTokenBtn" type="button" class="secondary">فحص العقد وعرض الرصيد</button></div>
+  <div class="status" id="tokenInfo" role="status" aria-live="polite">أدخل عنوان العقد المنشور ثم افحصه.</div>
+  <div class="row"><span class="label">رصيد محفظتك</span><strong class="value" id="tokenBalance">— TUSDT-EDU</strong></div>
+  <label class="label" for="recipient">عنوان المحفظة المستقبلة</label>
+  <input id="recipient" autocomplete="off" spellcheck="false" placeholder="0x..." style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
+  <label class="label" for="tokenAmount">الكمية</label>
+  <input id="tokenAmount" inputmode="decimal" placeholder="مثال: 10" style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
+  <div class="actions"><button id="sendTokenBtn" type="button" disabled>إرسال TUSDT-EDU عبر MetaMask</button></div>
+  <div class="status" id="sendStatus" role="status" aria-live="polite">الإرسال متوقف حتى فحص عقد صحيح وربط MetaMask على Sepolia.</div>
+  <p class="small">ستعرض MetaMask تفاصيل المعاملة وتطلب موافقتك. تحقق من الشبكة والعنوان والكمية قبل التأكيد. لا تدخل عبارة الاسترداد أو المفتاح الخاص هنا.</p>
+</section>
+
 <section class="panel">
   <strong>حالة الإرسال</strong>
   <p class="small">تحويل الرموز غير مفعّل في هذه النسخة. هذه الصفحة مخصصة لاختبار اتصال Sepolia وربط MetaMask والتوعية بالتحقق من هوية العقود، ولا تنشئ تحويلات.</p>
@@ -118,6 +135,77 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   provider.on("chainChanged",()=>refresh().catch(()=>{}));
   provider.on("accountsChanged",xs=>{account=xs&&xs[0];msg("walletStatus",account?"MetaMask متصل: "+account:"تم فصل MetaMask.");if(!account){$("connectBtn").textContent="ربط المحفظة";$("networkState").textContent="غير متصل";$("switchBtn").disabled=true;}else refresh().catch(()=>{});});
  }
+
+ // TUSDT-EDU ERC-20: Sepolia only; MetaMask explicitly approves each transfer.
+ let tokenContractAddress=null, tokenDecimals=18, tokenLoaded=false;
+ const pad32=v=>String(v).toLowerCase().replace(/^0x/,"").padStart(64,"0");
+ const hexWord=(hex,start)=>BigInt("0x"+hex.slice(start,start+64));
+ function decodeAbiString(result){
+  const h=result.replace(/^0x/,""),offset=Number(hexWord(h,0))*2,len=Number(hexWord(h,offset))*2;
+  const bytes=h.slice(offset+64,offset+64+len);
+  return decodeURIComponent(bytes.replace(/(..)/g,"%$1"));
+ }
+ async function ethCall(to,data){return provider.request({method:"eth_call",params:[{to,data},"latest"]});}
+ function parseUnits(value,decimals){
+  if(!/^\d+(\.\d+)?$/.test(value))throw Error("أدخل كمية موجبة بصيغة صحيحة.");
+  const parts=value.split(".");
+  if((parts[1]||"").length>decimals)throw Error("عدد المنازل العشرية أكبر من المسموح.");
+  return BigInt(parts[0])*10n**BigInt(decimals)+BigInt(((parts[1]||"")+"0".repeat(decimals)).slice(0,decimals)||"0");
+ }
+ function formatUnits(value,decimals){
+  const base=10n**BigInt(decimals),whole=value/base,frac=(value%base).toString().padStart(decimals,"0").replace(/0+$/,"");
+  return frac?whole.toString()+"."+frac:whole.toString();
+ }
+ async function loadToken(){
+  try{
+   if(!provider||!account)throw Error("اربط MetaMask أولاً.");
+   const chain=await provider.request({method:"eth_chainId"});
+   if(String(chain).toLowerCase()!==SEPOLIA)throw Error("حوّل MetaMask إلى Ethereum Sepolia أولاً.");
+   const addr=$("tokenContract").value.trim();
+   if(!/^0x[a-fA-F0-9]{40}$/.test(addr))throw Error("أدخل عنوان عقد صحيحاً.");
+   const code=await provider.request({method:"eth_getCode",params:[addr,"latest"]});
+   if(!code||code==="0x")throw Error("لا يوجد عقد منشور على هذا العنوان في Sepolia.");
+   const [nameHex,symbolHex,decHex]=await Promise.all([ethCall(addr,"0x06fdde03"),ethCall(addr,"0x95d89b41"),ethCall(addr,"0x313ce567")]);
+   const name=decodeAbiString(nameHex),symbol=decodeAbiString(symbolHex),dec=Number(BigInt(decHex));
+   if(!name.includes("TUSDT")||symbol!=="TUSDT-EDU")throw Error("العقد لا يطابق هوية TUSDT-EDU التعليمية. الاسم: "+name+" · الرمز: "+symbol);
+   tokenContractAddress=addr;tokenDecimals=dec;tokenLoaded=true;
+   const balHex=await ethCall(addr,"0x70a08231"+pad32(account));
+   $("tokenBalance").textContent=formatUnits(BigInt(balHex),dec)+" TUSDT-EDU";
+   $("tokenInfo").textContent="تم التحقق من العقد: "+name+" · "+symbol+" · Sepolia.";
+   $("sendTokenBtn").disabled=false;
+   msg("sendStatus","العقد متحقق. أدخل عنوان المستقبِل والكمية.");
+  }catch(e){tokenLoaded=false;tokenContractAddress=null;$("sendTokenBtn").disabled=true;msg("tokenInfo",e.message||"تعذر فحص العقد.");}
+ }
+ async function sendToken(){
+  try{
+   if(!tokenLoaded||!tokenContractAddress)throw Error("افحص عقد TUSDT-EDU أولاً.");
+   if(!provider||!account)throw Error("اربط MetaMask أولاً.");
+   const chain=await provider.request({method:"eth_chainId"});
+   if(String(chain).toLowerCase()!==SEPOLIA)throw Error("المحفظة ليست على Sepolia.");
+   const to=$("recipient").value.trim();
+   if(!/^0x[a-fA-F0-9]{40}$/.test(to))throw Error("عنوان المستقبِل غير صحيح.");
+   if(to.toLowerCase()===account.toLowerCase())throw Error("أدخل عنوان محفظة مستقبلة مختلفة.");
+   const amount=parseUnits($("tokenAmount").value.trim(),tokenDecimals);
+   if(amount<=0n)throw Error("الكمية يجب أن تكون أكبر من صفر.");
+   const balance=BigInt(await ethCall(tokenContractAddress,"0x70a08231"+pad32(account)));
+   if(balance<amount)throw Error("رصيد TUSDT-EDU غير كافٍ.");
+   $("sendTokenBtn").disabled=true;msg("sendStatus","راجع تفاصيل التحويل ووافق عليه داخل MetaMask…");
+   const data="0xa9059cbb"+pad32(to)+amount.toString(16).padStart(64,"0");
+   const tx=await provider.request({method:"eth_sendTransaction",params:[{from:account,to:tokenContractAddress,data}]});
+   msg("sendStatus","تم بث المعاملة إلى Sepolia. جارٍ انتظار التأكيد: "+tx);
+   const waitReceipt=async()=>{
+    const receipt=await provider.request({method:"eth_getTransactionReceipt",params:[tx]});
+    if(!receipt){setTimeout(waitReceipt,4000);return;}
+    msg("sendStatus",(receipt.status==="0x1"?"تم تأكيد التحويل. ":"فشلت المعاملة. ")+"المعاملة: "+tx+" · https://sepolia.etherscan.io/tx/"+tx);
+    if(receipt.status==="0x1")await loadToken();
+   };
+   waitReceipt().catch(e=>msg("sendStatus","تعذر متابعة التأكيد: "+(e.message||e)));
+  }catch(e){msg("sendStatus",e.code===4001?"رفضت المعاملة في MetaMask.":(e.message||"تعذر إرسال الرمز."));}
+  finally{$("sendTokenBtn").disabled=!tokenLoaded;}
+ }
+ $("loadTokenBtn").addEventListener("click",loadToken);
+ $("sendTokenBtn").addEventListener("click",sendToken);
+
 })();
 </script>
 </body>
