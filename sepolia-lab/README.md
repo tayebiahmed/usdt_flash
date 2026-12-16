@@ -1,17 +1,18 @@
-# Demo USDT (Sepolia) — Educational Lab
+# TUSDT-EDU — Ethereum Sepolia Educational Lab
 
-**TESTNET ONLY — NO VALUE — NOT OFFICIAL USDT — NOT ISSUED BY TETHER.**
+**TESTNET ONLY · NO FINANCIAL VALUE · NOT OFFICIAL USDT · NOT TRUEUSD · NOT ISSUED BY TETHER.**
 
-This project deploys an educational ERC-20 token to Ethereum Sepolia only.
+This project deploys an independent educational ERC-20 token to **Ethereum Sepolia only**.
 
 - Network: Ethereum Sepolia
 - Chain ID: `11155111`
-- Token name: `Demo USDT (Sepolia)`
-- Token symbol: `tUSDT` (intentionally distinct from official USDT)
-- Initial supply: `1,000,000`
+- Contract: `EducationalUSDT`
+- Token name: `TUSDT (Sepolia Educational Token)`
+- Token symbol: `TUSDT-EDU`
 - Decimals: `18`
+- Initial supply: `1,000,000 TUSDT-EDU`
 
-This token is not issued, endorsed, backed, or redeemable by Tether. It is not real USDT and has no monetary value. Its distinct name and ticker are intentional to prevent confusion. Do not rename the ticker to `USDT`: wallet token lists may show only the ticker, which could mislead viewers into believing this is the official Tether token.
+The token is not issued, endorsed, backed, or redeemable by Tether or TrustToken. It is not USDT or TrueUSD and has no monetary value. The distinct name and ticker are intentional. Never describe its balance as real funds or use it to mislead another person.
 
 ## Local setup
 
@@ -22,7 +23,7 @@ npm install
 cp .env.example .env
 ```
 
-Set `SEPOLIA_RPC_URL` and a dedicated test-wallet `PRIVATE_KEY` in your local `.env`. Never share or commit private keys or recovery phrases. Use a wallet that holds no real assets.
+Set `SEPOLIA_RPC_URL` and `PRIVATE_KEY` in your local, untracked `.env` file. Use only a dedicated test wallet with no real assets. Never share or commit a private key or recovery phrase. The project does not need your recovery phrase.
 
 ## Compile and test
 
@@ -31,26 +32,31 @@ npm run compile
 npm test
 ```
 
-## Deploy
+## Deploy to Sepolia
 
 ```bash
 npm run deploy:sepolia
 ```
 
-The deployment script checks the live chain ID and refuses any network other than Sepolia. It writes the public contract details to `deployments/sepolia.json`.
+The deploy script verifies chain ID `11155111` and refuses other networks. It writes the public contract address and metadata to `deployments/sepolia.json`. Deployment requires a wallet signature and Sepolia test ETH for gas.
 
-### GitHub Actions deployment
+## GitHub Actions deployment
 
-Add a repository Actions secret named `SEPOLIA_PRIVATE_KEY` containing a dedicated Sepolia-only test wallet key. Do not paste it into chat, source code, issues, or commits. Ensure the wallet has Sepolia test ETH for gas. Then run **Deploy Demo Token to Sepolia** from the Actions tab.
+The workflow expects two repository Actions secrets:
 
-## Wallet interface
+- `SEPOLIA_PRIVATE_KEY`: private key for a dedicated Sepolia-only test wallet. Never paste it into chat, source code, issues, or commits.
+- `SEPOLIA_RPC_URL`: an HTTPS Sepolia RPC endpoint. Keep its API token private and rotate it if exposed.
 
-The static interface connects to MetaMask or another compatible injected wallet, checks Sepolia, displays the published contract address, and requests token import using the wallet's standard asset-watch prompt. It never requests a seed phrase or private key.
+After adding both secrets in the repository's Actions secrets settings, run **Deploy Demo Token to Sepolia** from the Actions tab. The workflow compiles and tests before requesting deployment. The transaction is signed by the configured test wallet in the workflow; do not use a wallet containing real assets.
 
-The token may be added manually to a compatible wallet using the verified contract address from the deployment record. Wallet display behavior varies by wallet.
+## Sepolia wallet interface
 
-## GitHub Pages
+Open the published interface in a browser with MetaMask (or another compatible injected wallet). Connect only on Sepolia, enter the published contract address from `deployments/sepolia.json`, and verify the token name and symbol before reading a balance. Any transfer must be reviewed and approved in the wallet. The interface must never request a seed phrase or private key.
 
-The Pages workflow publishes the contents of this folder. Enable GitHub Pages with **GitHub Actions** as the build and deployment source in repository Settings if Pages is not already enabled.
+The interface checks for the educational token identity `TUSDT-EDU`; this is not proof of financial value or an official issuer.
 
-**Safety:** never present this test token or its balance as real USDT, and never send it to anyone in a way that could mislead them.
+## Verification
+
+After deployment, verify the address and transaction on [Sepolia Etherscan](https://sepolia.etherscan.io/). Do not use Ethereum Mainnet for this lab.
+
+**Safety:** this is a classroom test token only. Never present it as USDT, TrueUSD, cash, or a redeemable asset.
