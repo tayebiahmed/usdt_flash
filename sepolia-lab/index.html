@@ -23,7 +23,7 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
 <main>
 <div class="brand">مختبر تعليمي لتقنية البلوكشين</div>
 <h1>مختبر Ethereum Sepolia</h1>
-<p>اربط MetaMask، أدخل عنوان عقد الرمز التعليمي، ثم عنوان المستلم والكمية وأكّد الإرسال من المحفظة.</p>
+<p>اربط MetaMask. عنوان عقد TUSDT-EDU التعليمي على Sepolia مُضاف مسبقاً؛ افحصه ثم اقرأ الرصيد. لا يمثل هذا الرمز أموالاً حقيقية ولا USDT أو TUSD الرسمي.</p>
 <div class="warning">للاختبار فقط · لا قيمة مالية له · ليس USDT الرسمي · غير صادر عن Tether. لا يمكن استبدال هذا الرمز بأموال حقيقية ولا يمثل رصيداً نقدياً.</div>
 
 <section class="panel">
@@ -38,9 +38,10 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   <strong>إرسال TUSDT-EDU</strong>
   <p class="small">رمز مستقل على Sepolia بلا قيمة مالية، وليس USDT أو TrueUSD. الرمز المعتمد في العقد هو TUSDT-EDU لتفادي الالتباس.</p>
   <label class="label" for="tokenContract">عنوان عقد TUSDT-EDU المنشور على Sepolia</label>
-  <input id="tokenContract" autocomplete="off" spellcheck="false" placeholder="0x..." style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
+  <input id="tokenContract" value="0x36F83147fEDFB009A04a0B3340B10efDb2474348" autocomplete="off" spellcheck="false" placeholder="0x..." style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
   <div class="actions"><button id="loadTokenBtn" type="button" class="secondary">فحص العقد وعرض الرصيد</button></div>
-  <div class="status" id="tokenInfo" role="status" aria-live="polite">أدخل عنوان عقد TUSDT-EDU المنشور على Sepolia مرة واحدة لفحصه.</div>
+  <div class="status" id="tokenInfo" role="status" aria-live="polite">عنوان العقد مُعبّأ مسبقاً. اضغط «فحص العقد وعرض الرصيد» للتحقق منه على Sepolia.</div>
+  <p class="small"><a href="https://sepolia.etherscan.io/address/0x36F83147fEDFB009A04a0B3340B10efDb2474348" target="_blank" rel="noopener noreferrer">عرض العقد على Sepolia Etherscan</a></p>
   <div class="row"><span class="label">رصيد محفظتك</span><strong class="value" id="tokenBalance">— TUSDT-EDU</strong></div>
   <label class="label" for="recipient">عنوان المحفظة المستقبلة</label>
   <input id="recipient" autocomplete="off" spellcheck="false" placeholder="0x..." style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
