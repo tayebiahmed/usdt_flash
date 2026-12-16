@@ -23,7 +23,7 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
 <main>
 <div class="brand">مختبر تعليمي لتقنية البلوكشين</div>
 <h1>Demo USDT <span style="color:var(--accent)">(شبكة Sepolia)</span></h1>
-<p>واجهة تعليمية لاختبار الاتصال بمحفظة رقمية على شبكة إيثيريوم التجريبية، وعرض رمز تجريبي بعد نشر عقده.</p>
+<p>واجهة تعليمية لاختبار الاتصال بمحفظة MetaMask على شبكة إيثيريوم التجريبية، وعرض رمز تجريبي بعد نشر عقده.</p>
 <div class="warning">للاختبار فقط · لا قيمة مالية له · ليس USDT الرسمي · غير صادر عن Tether. لا يمكن استبدال هذا الرمز بأموال حقيقية ولا يمثل رصيداً نقدياً.</div>
 <section class="panel">
   <div class="row"><div><div class="label">الشبكة المطلوبة</div><div class="value">Ethereum Sepolia · Chain ID 11155111</div></div><span id="networkState" class="label">غير متصل</span></div>
@@ -35,13 +35,13 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   <div class="row"><div><div class="label">اسم الرمز</div><div class="value">Demo USDT (Sepolia)</div></div><div><div class="label">الاختصار</div><div class="value">tUSDT</div></div></div>
   <div style="margin-top:15px"><div class="label">عنوان العقد</div><div id="contractAddress" class="value ltr">لم يتم نشر العقد بعد</div></div>
   <div class="actions"><button id="addBtn" disabled>إضافة tUSDT إلى المحفظة</button><button id="copyBtn" class="secondary" disabled>نسخ عنوان العقد</button></div>
-  <div id="tokenStatus" class="status" role="status" aria-live="polite">لم يتم نشر سجل العقد بعد. سيبقى زر الإضافة معطلاً إلى أن يتوفر سجل نشر صحيح على Sepolia.</div>
+  <div id="tokenStatus" class="status" role="status" aria-live="polite">لم يتم نشر العقد بعد. سيبقى زر إضافة الرمز معطلاً حتى يتوفر سجل نشر موثّق على Sepolia.</div>
 </section>
 <section class="panel">
-  <strong>طريقة الاستخدام مع Trust Wallet</strong>
+  <strong>طريقة الاستخدام مع MetaMask</strong>
   <ol>
-    <li>افتح تطبيق Trust Wallet على هاتفك.</li>
-    <li>انتقل إلى متصفح DApp داخل التطبيق وافتح رابط هذا الموقع.</li>
+    <li>افتح تطبيق MetaMask على هاتفك.</li>
+    <li>افتح هذا الموقع من متصفح MetaMask أو استخدم خيار فتح DApp المدعوم في التطبيق.</li>
     <li>اضغط «ربط المحفظة» ووافق على طلب الاتصال الذي تعرضه المحفظة.</li>
     <li>تأكد من اختيار شبكة Ethereum Sepolia التجريبية.</li>
     <li>بعد نشر العقد والتحقق من عنوانه، يمكنك طلب إضافة الرمز التجريبي إلى قائمة رموز المحفظة.</li>
@@ -97,7 +97,7 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   $("connectBtn").addEventListener("click", async () => {
     provider = findProvider();
     if (!provider || typeof provider.request !== "function") {
-      walletMessage("لم نعثر على محفظة متصلة بالمتصفح. افتح تطبيق Trust Wallet ثم افتح متصفح DApp من داخله، وادخل إلى رابط الموقع هناك. فتح الرابط في Chrome العادي لا يربط المحفظة تلقائياً.");
+      walletMessage("لم نعثر على محفظة متوافقة. افتح الموقع في متصفح يدعم MetaMask أو داخل متصفح MetaMask، ثم اضغط ربط المحفظة. لا تدخل عبارة الاسترداد أو المفتاح الخاص في الموقع.");
       return;
     }
     try {
