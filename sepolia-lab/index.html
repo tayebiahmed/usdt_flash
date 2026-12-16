@@ -103,7 +103,7 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
  let provider=null,account=null,contractAddress=null;
  const msg=(id,s)=>$(id).textContent=s;
  function findProvider(){return window.ethereum&&typeof window.ethereum.request==="function"?window.ethereum:(window.trustwallet&&window.trustwallet.ethereum?window.trustwallet.ethereum:null);}
- function updateSend(){ /* send disabled */=!(provider&&account&&contractAddress&&$("networkState").textContent==="متصل بشبكة Sepolia");}
+ function updateSend(){ /* Token transfers are intentionally disabled in this educational build. */ }
  async function refresh(){
   if(!provider||!account)return false;
   const chain=await provider.request({method:"eth_chainId"}),ok=String(chain).toLowerCase()===SEPOLIA;
