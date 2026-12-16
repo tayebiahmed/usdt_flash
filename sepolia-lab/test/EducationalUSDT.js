@@ -6,8 +6,8 @@ describe("EducationalUSDT", function () {
     const Token = await ethers.getContractFactory("EducationalUSDT");
     const token = await Token.deploy();
     await token.waitForDeployment();
-    expect(await token.name()).to.equal("Demo USDT (Sepolia)");
-    expect(await token.symbol()).to.equal("tUSDT");
+    expect(await token.name()).to.equal("TUSDT (Sepolia Educational Token)");
+    expect(await token.symbol()).to.equal("TUSDT-EDU");
   });
 
   it("mints one million test tokens to the deployer", async function () {
