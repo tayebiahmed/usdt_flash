@@ -59,15 +59,11 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   <div id="tokenStatus" class="status" role="status" aria-live="polite">لم يتم نشر العقد بعد. سيبقى زر إضافة الرمز معطلاً حتى يتوفر سجل نشر موثّق على Sepolia.</div>
 </section>
 <section class="panel">
-  <strong>إرسال tUSDT تجريبي إلى محفظة أخرى</strong>
-  <p class="small">تحويل ERC-20 على Sepolia فقط. الرمز تجريبي بلا قيمة مالية، وستؤكد المعاملة بنفسك داخل المحفظة.</p>
-  <label class="label" for="recipientAddress">عنوان المستلم</label>
-  <input id="recipientAddress" class="ltr" autocomplete="off" spellcheck="false" placeholder="0x..." style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
-  <label class="label" for="sendAmount">المبلغ (tUSDT)</label>
-  <input id="sendAmount" inputmode="decimal" placeholder="مثال: 5" style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
-  <div class="actions"><button id="sendBtn" disabled>إرسال عبر المحفظة</button></div>
-  <div id="sendStatus" class="status" role="status" aria-live="polite">يلزم ربط المحفظة ونشر العقد أولاً.</div>
+  <strong>حالة الإرسال</strong>
+  <p class="small">تحويل الرموز غير مفعّل في هذه النسخة. هذه الصفحة مخصصة لاختبار اتصال Sepolia وربط MetaMask والتوعية بالتحقق من هوية العقود، ولا تنشئ تحويلات.</p>
+  <div class="status">لا توجد معاملة معلّقة أو مرسلة من هذه الصفحة.</div>
 </section>
+
 <section class="panel">
   <strong>طريقة الاستخدام مع MetaMask</strong>
   <ol>
