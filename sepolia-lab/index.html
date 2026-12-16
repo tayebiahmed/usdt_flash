@@ -29,7 +29,20 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   <div class="row"><div><div class="label">الشبكة المطلوبة</div><div class="value">Ethereum Sepolia · Chain ID 11155111</div></div><span id="networkState" class="label">غير متصل</span></div>
   <div class="actions"><button id="connectBtn">ربط المحفظة</button><button id="switchBtn" class="secondary" disabled>التحويل إلى Sepolia</button></div>
   <div id="walletStatus" class="status" role="status" aria-live="polite">لم يتم ربط أي محفظة. لن تطلب منك هذه الصفحة عبارة الاسترداد أو المفتاح الخاص مطلقاً.</div>
-  <p class="small">إذا لم تظهر نافذة الربط، افتح هذا الموقع من داخل متصفح DApp في Trust Wallet، وليس من Chrome أو المتصفح العادي. اضغط على زر ربط المحفظة بعد فتح الموقع داخل المحفظة.</p>
+  <p class="small">إذا لم تظهر نافذة الربط، افتح الموقع من متصفح MetaMask المدمج أو من متصفح يدعم المحافظ المتوافقة. لا تدخل عبارة الاسترداد أو المفتاح الخاص في هذه الصفحة.</p>
+</section>
+<section class="panel" id="awarenessLab">
+  <div class="row"><strong>محاكاة توعوية: وصول رمز مزيف باسم USDT</strong><span class="label">محلية فقط</span></div>
+  <div class="warning">محاكاة تعليمية — لا توجد معاملة بلوكشين، ولا يتم إرسال أي أصل أو الاتصال بمحفظة في هذا القسم.</div>
+  <p class="small">هذا المثال يوضح كيف يمكن أن يظهر اسم ورمز مألوفان في واجهة محفظة رغم أن الرمز ليس الأصل الرسمي. الأيقونة هنا رمزية وليست شعار Tether.</p>
+  <div class="row"><div><div class="label">المرسل التجريبي</div><div class="value">محفظة العرض A</div></div><div><div class="label">المستقبل التجريبي</div><div class="value">محفظة العرض B</div></div></div>
+  <div class="panel" style="margin:14px 0;background:#0b1423">
+    <div class="row"><div><span style="display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#6b5230;color:#ffe3a8;font-weight:900">?</span> <strong>USDT</strong></div><strong>+ 250.00</strong></div>
+    <div class="label">اسم معروض للتوضيح فقط · هوية غير موثقة · ليس USDT الرسمي</div>
+  </div>
+  <div class="actions"><button id="simulateBtn" type="button">تشغيل المحاكاة</button><button id="resetSimBtn" class="secondary" type="button">إعادة الضبط</button></div>
+  <div id="simulationStatus" class="status" role="status" aria-live="polite">لم تبدأ المحاكاة بعد.</div>
+  <div id="verificationResult" class="status" hidden></div>
 </section>
 <section class="panel">
   <div class="row"><div><div class="label">اسم الرمز</div><div class="value">Demo USDT (Sepolia)</div></div><div><div class="label">الاختصار</div><div class="value">tUSDT</div></div></div>
@@ -95,7 +108,23 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   }
 
   $("connectBtn").addEventListener("click", async () => {
-    provider = findProvider();
+    const simulateBtn = $("simulateBtn");
+  const resetSimBtn = $("resetSimBtn");
+  if (simulateBtn && resetSimBtn) {
+    simulateBtn.addEventListener("click", () => {
+      $("simulationStatus").textContent = "تمت المحاكاة: ظهر إشعار باستلام 250.00 من رمز يحمل الاسم USDT في محفظة العرض B. لم يحدث إرسال حقيقي.";
+      const result = $("verificationResult");
+      result.hidden = false;
+      result.textContent = "نتيجة الفحص: الاسم والرمز الظاهران لا يثبتان الأصالة. في تجربة حقيقية يجب مطابقة الشبكة وعنوان العقد مع المصدر الرسمي الموثوق؛ هذا المثال لا يملك عقداً ولا رصيداً قابلاً للتحويل.";
+    });
+    resetSimBtn.addEventListener("click", () => {
+      $("simulationStatus").textContent = "لم تبدأ المحاكاة بعد.";
+      $("verificationResult").hidden = true;
+      $("verificationResult").textContent = "";
+    });
+  }
+
+  provider = findProvider();
     if (!provider || typeof provider.request !== "function") {
       walletMessage("لم نعثر على محفظة متوافقة. افتح الموقع في متصفح يدعم MetaMask أو داخل متصفح MetaMask، ثم اضغط ربط المحفظة. لا تدخل عبارة الاسترداد أو المفتاح الخاص في الموقع.");
       return;
