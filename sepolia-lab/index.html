@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220">
-<title>مختبر Demo USDT — شبكة Sepolia</title>
+<title>مختبر اتصال Ethereum Sepolia</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263650;--text:#edf4ff;--muted:#a9b8ce;--accent:#69d5b2;--warn:#ffd27a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1b3450 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -22,8 +22,8 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
 <body>
 <main>
 <div class="brand">مختبر تعليمي لتقنية البلوكشين</div>
-<h1>Demo USDT <span style="color:var(--accent)">(شبكة Sepolia)</span></h1>
-<p>واجهة تعليمية لاختبار الاتصال بمحفظة MetaMask على شبكة إيثيريوم التجريبية، وعرض رمز تجريبي بعد نشر عقده.</p>
+<h1>مختبر Ethereum Sepolia</h1>
+<p>واجهة تعليمية لاختبار اتصال Alchemy RPC وربط MetaMask بشبكة Ethereum Sepolia.</p>
 <div class="warning">للاختبار فقط · لا قيمة مالية له · ليس USDT الرسمي · غير صادر عن Tether. لا يمكن استبدال هذا الرمز بأموال حقيقية ولا يمثل رصيداً نقدياً.</div>
 <section class="panel" id="rpcPanel">
   <strong>إعداد اتصال Alchemy Sepolia</strong>
@@ -39,25 +39,8 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   <div id="walletStatus" class="status" role="status" aria-live="polite">لم يتم ربط أي محفظة. لن تطلب منك هذه الصفحة عبارة الاسترداد أو المفتاح الخاص مطلقاً.</div>
   <p class="small">إذا لم تظهر نافذة الربط، افتح الموقع من متصفح MetaMask المدمج أو من متصفح يدعم المحافظ المتوافقة. لا تدخل عبارة الاسترداد أو المفتاح الخاص في هذه الصفحة.</p>
 </section>
-<section class="panel" id="awarenessLab">
-  <div class="row"><strong>محاكاة توعوية: وصول رمز مزيف باسم USDT</strong><span class="label">محلية فقط</span></div>
-  <div class="warning">لا تعتمد على الاسم أو الاختصار أو الأيقونة وحدها لتحديد أصل رقمي. تحقق من الشبكة وعنوان العقد من مصدر موثوق.</div>
-  <p class="small">هذا القسم للتوعية فقط؛ لا يعرض رصيداً مزيفاً ولا ينشئ معاملة.</p>
-  <div class="row"><div><div class="label">المرسل التجريبي</div><div class="value">محفظة العرض A</div></div><div><div class="label">المستقبل التجريبي</div><div class="value">محفظة العرض B</div></div></div>
-  <div class="panel" style="margin:14px 0;background:#0b1423">
-    <div class="row"><div><span style="display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#6b5230;color:#ffe3a8;font-weight:900">?</span> <strong>رمز غير موثّق</strong></div><strong>—</strong></div>
-    <div class="label">اسم معروض للتوضيح فقط · هوية غير موثقة · ليس USDT الرسمي</div>
-  </div>
-  <div class="actions"><button id="simulateBtn" type="button">تشغيل المحاكاة</button><button id="resetSimBtn" class="secondary" type="button">إعادة الضبط</button></div>
-  <div id="simulationStatus" class="status" role="status" aria-live="polite">لم تبدأ المحاكاة بعد.</div>
-  <div id="verificationResult" class="status" hidden></div>
-</section>
-<section class="panel">
-  <div class="row"><div><div class="label">اسم الرمز</div><div class="value">Demo USDT (Sepolia)</div></div><div><div class="label">الاختصار</div><div class="value">tUSDT</div></div></div>
-  <div style="margin-top:15px"><div class="label">عنوان العقد</div><div id="contractAddress" class="value ltr">لم يتم نشر العقد بعد</div></div>
-  <div class="actions"><button id="addBtn" disabled>إضافة tUSDT إلى المحفظة</button><button id="copyBtn" class="secondary" disabled>نسخ عنوان العقد</button></div>
-  <div id="tokenStatus" class="status" role="status" aria-live="polite">لم يتم نشر العقد بعد. سيبقى زر إضافة الرمز معطلاً حتى يتوفر سجل نشر موثّق على Sepolia.</div>
-</section>
+
+
 <section class="panel">
   <strong>حالة الإرسال</strong>
   <p class="small">تحويل الرموز غير مفعّل في هذه النسخة. هذه الصفحة مخصصة لاختبار اتصال Sepolia وربط MetaMask والتوعية بالتحقق من هوية العقود، ولا تنشئ تحويلات.</p>
@@ -75,7 +58,7 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   </ol>
   <p class="small">قد يختلف دعم استيراد الرموز حسب إصدار المحفظة. لا تضف أي رمز اعتماداً على الاختصار فقط؛ تحقق دائماً من عنوان العقد والشبكة. هذا الرمز تعليمي ولا يساوي USDT الحقيقي.</p>
 </section>
-<footer>مشروع تعليمي فقط. تحقق من الشبكة وعنوان العقد على مستكشف Sepolia قبل أي تفاعل. لا تمثل هذا الرمز أو رصيده على أنه USDT الرسمي.</footer>
+<footer>مشروع تعليمي لاختبار الاتصال بالشبكة والمحفظة فقط. لا تنفّذ هذه الصفحة تحويلات رموز.</footer>
 </main>
 <script>
 (() => {
