@@ -27,9 +27,9 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
 <div class="warning">للاختبار فقط · لا قيمة مالية له · ليس USDT الرسمي · غير صادر عن Tether. لا يمكن استبدال هذا الرمز بأموال حقيقية ولا يمثل رصيداً نقدياً.</div>
 <section class="panel" id="rpcPanel">
   <strong>إعداد اتصال Alchemy Sepolia</strong>
-  <p class="small">الصق رابط HTTPS الخاص بتطبيق Sepolia هنا. يستخدم هذا الحقل الرابط مؤقتاً في هذه الجلسة فقط؛ لا يُحفظ في GitHub أو المتصفح. تنبيه: أي رابط API يُستخدم من صفحة عامة يمكن رؤيته في أدوات الشبكة بالمتصفح.</p>
-  <label class="label" for="rpcUrl">Alchemy Sepolia HTTPS URL</label>
-  <input id="rpcUrl" type="password" autocomplete="off" spellcheck="false" placeholder="https://eth-sepolia.g.alchemy.com/v2/..." style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
+  <p class="small">أدخل API Token فقط؛ سيُضاف تلقائياً إلى رابط Alchemy الثابت لشبكة Sepolia. لا يُحفظ الرمز في GitHub أو تخزين المتصفح. تنبيه: سيظهر الرمز ضمن طلبات الشبكة أثناء الاستخدام، لذا قيّد المفتاح من لوحة Alchemy بنطاق موقعك وحدود الاستخدام.</p>
+  <label class="label" for="apiToken">Alchemy API Token</label>
+  <input id="apiToken" type="password" autocomplete="off" spellcheck="false" placeholder="الصق API Token هنا" style="display:block;width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);direction:ltr;text-align:left">
   <div class="actions"><button id="testRpcBtn" type="button">اختبار الاتصال</button><button id="clearRpcBtn" class="secondary" type="button">مسح الرابط</button></div>
   <div id="rpcStatus" class="status" role="status" aria-live="polite">لم يتم اختبار الاتصال بعد.</div>
 </section>
@@ -54,7 +54,7 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
     <li>افتح هذا الموقع من متصفح MetaMask أو استخدم خيار فتح DApp المدعوم في التطبيق.</li>
     <li>اضغط «ربط المحفظة» ووافق على طلب الاتصال الذي تعرضه المحفظة.</li>
     <li>تأكد من اختيار شبكة Ethereum Sepolia التجريبية.</li>
-    <li>بعد نشر العقد والتحقق من عنوانه، يمكنك طلب إضافة الرمز التجريبي إلى قائمة رموز المحفظة.</li>
+    <li>استخدم هذه الصفحة لاختبار اتصال الشبكة فقط؛ لا تضف أي رمز غير موثّق إلى محفظتك.</li>
   </ol>
   <p class="small">قد يختلف دعم استيراد الرموز حسب إصدار المحفظة. لا تضف أي رمز اعتماداً على الاختصار فقط؛ تحقق دائماً من عنوان العقد والشبكة. هذا الرمز تعليمي ولا يساوي USDT الحقيقي.</p>
 </section>
@@ -66,10 +66,11 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
  let provider=null, account=null;
  const msg=(id,s)=>{const el=$(id);if(el)el.textContent=s;};
  async function testRpc(){
-  const url=$("rpcUrl").value.trim();
-  if(!/^https:\/\/eth-sepolia\.g\.alchemy\.com\/v2\/[A-Za-z0-9_-]+$/.test(url)){
-   msg("rpcStatus","أدخل رابط Alchemy HTTPS صحيحاً لشبكة Sepolia.");return;
+  const token=$("apiToken").value.trim();
+  if(!/^[A-Za-z0-9_-]+$/.test(token)){
+   msg("rpcStatus","أدخل API Token صالحاً فقط دون الرابط أو مسافات.");return;
   }
+  const url="https://eth-sepolia.g.alchemy.com/v2/"+token;
   $("testRpcBtn").disabled=true;msg("rpcStatus","جارٍ اختبار الاتصال…");
   try{
    const call=async(method)=>{const response=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params:[]})});if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();if(data.error)throw Error(data.error.message||"RPC error");return data.result;};
@@ -81,7 +82,7 @@ a{color:#a8e7d4}footer{font-size:12px;color:#8294ad;margin-top:26px}li{margin:7p
   finally{$("testRpcBtn").disabled=false;}
  }
  $("testRpcBtn").addEventListener("click",testRpc);
- $("clearRpcBtn").addEventListener("click",()=>{$("rpcUrl").value="";msg("rpcStatus","تم مسح الرابط من الحقل.");});
+ $("clearRpcBtn").addEventListener("click",()=>{$("apiToken").value="";msg("rpcStatus","تم مسح API Token من الحقل.");});
  function findProvider(){
   if(window.ethereum)return window.ethereum;
   if(window.ethereum?.providers){return window.ethereum.providers.find(p=>p.isMetaMask)||window.ethereum.providers[0];}
