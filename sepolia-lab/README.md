@@ -1,4 +1,4 @@
-# Demo USDT — Sepolia Educational Lab
+# Demo USDT (Sepolia) — Educational Lab
 
 **TESTNET ONLY — NO VALUE — NOT OFFICIAL USDT — NOT ISSUED BY TETHER.**
 
@@ -7,11 +7,11 @@ This project deploys an educational ERC-20 token to Ethereum Sepolia only.
 - Network: Ethereum Sepolia
 - Chain ID: `11155111`
 - Token name: `Demo USDT (Sepolia)`
-- Token symbol: `tUSDT`
+- Token symbol: `tUSDT` (intentionally distinct from official USDT)
 - Initial supply: `1,000,000`
 - Decimals: `18`
 
-This token is not issued, endorsed, backed, or redeemable by Tether. It is not real USDT and has no monetary value. Its distinct name and ticker are intentional to prevent confusion.
+This token is not issued, endorsed, backed, or redeemable by Tether. It is not real USDT and has no monetary value. Its distinct name and ticker are intentional to prevent confusion. Do not rename the ticker to `USDT`: wallet token lists may show only the ticker, which could mislead viewers into believing this is the official Tether token.
 
 ## Local setup
 
@@ -45,7 +45,7 @@ Add a repository Actions secret named `SEPOLIA_PRIVATE_KEY` containing a dedicat
 
 ## Wallet interface
 
-The static interface connects to an injected wallet (for example MetaMask or Trust Wallet's in-app browser), checks Sepolia, displays the published contract address, and requests token import using the wallet's standard asset-watch prompt. It never requests a seed phrase or private key.
+The static interface connects to MetaMask or another compatible injected wallet, checks Sepolia, displays the published contract address, and requests token import using the wallet's standard asset-watch prompt. It never requests a seed phrase or private key.
 
 The token may be added manually to a compatible wallet using the verified contract address from the deployment record. Wallet display behavior varies by wallet.
 
